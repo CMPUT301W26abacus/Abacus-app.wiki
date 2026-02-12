@@ -1,11 +1,10 @@
-**Meeting Minutes 1 - February 12, 2026**
+## # Meeting Minutes 1 - February 11, 2026
 
-Source notes: https://docs.google.com/document/d/1WGjsZe2KguVAGqHlJ7faNe5xyxT59uwjAwOSfvqiPp4/edit?usp=sharing
-Reference note (from Alan): https://docs.google.com/document/d/1fxzcmrgaY28_E733KrseqE0KynJoLxZa/edit
+_Source notes_: https://docs.google.com/document/d/1WGjsZe2KguVAGqHlJ7faNe5xyxT59uwjAwOSfvqiPp4/edit?usp=sharing_
 
-Members attending:
+_Reference note (from Alan):_ https://docs.google.com/document/d/1fxzcmrgaY28_E733KrseqE0KynJoLxZa/edit_
 
-**Attendance**
+### **Attendance**
 
 - [x] Dyna
 - [x] Summayah
@@ -14,7 +13,7 @@ Members attending:
 - [ ] Himesh
 - [x] Farhan
 
-**Takeaways**
+###  **Takeaways**
 
 - Agreed deliverable requirements for Project Part 2: GitHub issues backlog (points + risk + acceptance criteria), UI mockups + labelled storyboard transitions (PNG in wiki), and CRC cards covering all user stories.
     - Started adding user stories to the GitHub wiki (numbered and organized by role).
