@@ -1,6 +1,7 @@
 **Meeting Minutes 1 - February 12, 2026**
 
 Source notes: https://docs.google.com/document/d/1WGjsZe2KguVAGqHlJ7faNe5xyxT59uwjAwOSfvqiPp4/edit?usp=sharing
+Reference note (from Alan): https://docs.google.com/document/d/1fxzcmrgaY28_E733KrseqE0KynJoLxZa/edit
 
 Members attending:
 
