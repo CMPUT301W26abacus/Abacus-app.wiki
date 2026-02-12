@@ -3,13 +3,14 @@
 [Problem Description](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)
 
 ## Team Members:
-
-* Dyna Dagman
-* Farhan Naim
-* Summayah Javed
-* Himesh Sharma
-* Erika Jimenez Gonzalez
-* Kaylee Crocker
+| Name: | CCID |
+|-------|------|
+| Dyna Dagman | dagman |
+| Farhan Naim | fnaim |
+| Summayah Javed | summayah |
+| Himesh Sharma | himesh |
+| Erika Jimenez Gonzalez | edjimen1 |
+| Kaylee Crocker | kvcrocker |
 
 ## Deliverables
 
