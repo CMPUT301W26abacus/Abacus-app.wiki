@@ -18,5 +18,5 @@ _Reference note (from Alan):_ https://docs.google.com/document/d/1fxzcmrgaY28_E7
 - Agreed deliverable requirements for Project Part 2: GitHub issues backlog (points + risk + acceptance criteria), UI mockups + labelled storyboard transitions (PNG in wiki), and CRC cards covering all user stories.
     - Started adding user stories to the GitHub wiki (numbered and organized by role).
     - Began documenting the user story list in the GitHub wiki for Part 2 traceability.
-- Split responsibilities across 6 team members (see “Split among 6 people” section).
+- Split responsibilities across 6 team members (see “Team Work Distribution” section).
 - Collected questions to ask the TA (see “Questions for TA” section).
