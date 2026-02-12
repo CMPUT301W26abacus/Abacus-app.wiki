@@ -4,7 +4,7 @@ This page will contain all the user stories along with their story points and ri
 |-----------|----------------|------------------------|------------|--------------|
 | Entrant | [US 01.01.01](URL_HERE) | As an entrant, I want to join the waiting list for a specific event | Medium | 5 |
 | Entrant | [US 01.01.02](https://github.com/CMPUT301W26abacus/Abacus/issues/12) | As an entrant, I want to leave the waiting list for a specific event | Low | 3 |
-| Entrant | [US 01.01.03](URL_HERE) | As an entrant, I want to be able to see a list of events that I can join the waiting list for. | Medium | 5 |
+| Entrant | [US 01.01.03](https://github.com/CMPUT301W26abacus/Abacus/issues/13) | As an entrant, I want to be able to see a list of events that I can join the waiting list for. | Medium | 5 |
 | Entrant | [US 01.01.04](URL_HERE) | As an entrant, I want to filter events based on my interests and availability. | Medium | 5 |
 | Entrant | [US 01.02.01](URL_HERE) | As an entrant, I want to provide my personal information such as name, email and optional phone number in the app | Low | 3 |
 | Entrant | [US 01.02.02](URL_HERE) | As an entrant I want to update information such as name, email and contact information on my profile | Low | 3 |
