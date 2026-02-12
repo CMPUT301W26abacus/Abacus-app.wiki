@@ -23,7 +23,22 @@ A simple, attractive, and easy-to-use Android application that allows people to 
 * User Interface Mockups ➡ Storyboard 
 * Object-Oriented Analysis
 
-## Split 
+## Project Milestones
+Will be updated as we go,
+### Part 1
+* [team.txt](https://github.com/CMPUT301W26abacus/Abacus-app/blob/main/doc/team.txt)
+### Part 2
+* Product Backlog - lists all user stores
+* Addressing Feedback
+* Kanban board - tracks user stories in progress
+* Storyboard - diagram app layout
+* CRC Cards - CRC cards for user stores
+### Part 3
+*
+### Part 4
+*
+
+## Team Work Distribution 
 Dyna - Architecture & Firebase Foundation (Lead/Integrator)
 * Define Firestore collections + security rules (roles: entrant, organiser, admin)
 * Authentication approach (device-based) and shared repositories/services
@@ -64,18 +79,8 @@ Work Balance Guidelines:
 * Each person delivers at least: 1–2 screens (UI), 1 service layer feature (Firebase read/write), 1 set of tests or documented acceptance criteria
 * Lead/Integrator gets fewer screens to compensate for integration/merge support
 
-## Project Milestones
-Will be updated as we go,
-### Part 1
-* [team.txt](https://github.com/CMPUT301W26abacus/Abacus-app/blob/main/doc/team.txt)
-### Part 2
-* Product Backlog - lists all user stores
-* Addressing Feedback
-* Kanban board - tracks user stories in progress
-* Storyboard - diagram app layout
-* CRC Cards - CRC cards for user stores
-### Part 3
-*
-### Part 4
-*
+## Questions for TA
+* Summayah: Do we have to add screenshots of each user story underneath the table too or just having them linked is enough (we can add a note that's like "click the user story code to see the acceptance criteria etc in detail")?
+* Erika: With the way we decided to divide our tasks, is it likely best to make each person responsible for their own UI, User Stories, and Object Oriented Analysis?
+
 
