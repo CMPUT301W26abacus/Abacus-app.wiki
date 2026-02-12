@@ -28,6 +28,7 @@ Will be updated as we go,
 ### Part 1
 * [team.txt](https://github.com/CMPUT301W26abacus/Abacus-app/blob/main/doc/team.txt)
 ### Part 2
+[Part description](https://ualberta-cmput301.github.io/projects/project_part2.html)
 * Product Backlog - lists all user stores
 * Addressing Feedback
 * Kanban board - tracks user stories in progress
@@ -81,6 +82,6 @@ Work Balance Guidelines:
 
 ## Questions for TA
 * Summayah: Do we have to add screenshots of each user story underneath the table too or just having them linked is enough (we can add a note that's like "click the user story code to see the acceptance criteria etc in detail")?
-* Erika: With the way we decided to divide our tasks, is it likely best to make each person responsible for their own UI, User Stories, and Object Oriented Analysis?
+* Erika: With the way we decided to divide our tasks, is it likely best to make each person responsible for their own UI mockups and Storyboard Sequences, Product Backlog, and Object Oriented Analysis?
 
 
