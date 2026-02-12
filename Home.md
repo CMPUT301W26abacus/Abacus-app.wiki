@@ -11,6 +11,7 @@
 ## Deliverables
 
 ### DUE 02/23
-* Product backlog
+* [Product Backlog](https://github.com/CMPUT301W26abacus/Abacus-app/wiki/Product-Backlog)
 * User Interface Mockups ➡ Storyboard 
 * Object-Oriented Analysis
+
