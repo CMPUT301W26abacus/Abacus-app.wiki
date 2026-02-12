@@ -27,16 +27,16 @@ A simple, attractive, and easy-to-use Android application that allows people to 
 Will be updated as we go,
 ### Part 1
 * [team.txt](https://github.com/CMPUT301W26abacus/Abacus-app/blob/main/doc/team.txt)
-### Part 2
-[Part description](https://ualberta-cmput301.github.io/projects/project_part2.html)
+### Part 2 "Preparation" - [description](https://ualberta-cmput301.github.io/projects/project_part2.html)
+
 * Product Backlog - lists all user stores
 * Addressing Feedback
 * Kanban board - tracks user stories in progress
 * Storyboard - diagram app layout
 * CRC Cards - CRC cards for user stores
-### Part 3
+### Part 3 "Half-Way Checkpoint" - [description](https://ualberta-cmput301.github.io/projects/project_part3.html)
 *
-### Part 4
+### Part 4 "Final Checkpoint" - [description](https://ualberta-cmput301.github.io/projects/project_part4.html)
 *
 
 ## Team Work Distribution 
