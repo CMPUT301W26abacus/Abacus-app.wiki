@@ -1,5 +1,9 @@
 # Welcome to the Abacus wiki 🧮
 
+### Overview
+Event Lottery System Application
+A simple, attractive, and easy-to-use Android application that allows people to fairly sign up for popular community centre events using a lottery system, accommodating those with work, disability, or other limitations.
+
 [Problem Description](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)
 
 ## Team Members:
@@ -19,9 +23,46 @@
 * User Interface Mockups ➡ Storyboard 
 * Object-Oriented Analysis
 
-## Meetings 
+## Split 
+Dyna - Architecture & Firebase Foundation (Lead/Integrator)
+* Define Firestore collections + security rules (roles: entrant, organiser, admin)
+* Authentication approach (device-based) and shared repositories/services
+* Set up navigation, common UI components, and app theme
+* User stories: US 01.07.01, 01.02.01-04
 
-* [Meeting Minutes 2/11/2026](https://docs.google.com/document/d/1WGjsZe2KguVAGqHlJ7faNe5xyxT59uwjAwOSfvqiPp4/edit?usp=sharing)
+Summayah - Entrant: Browse & Event Details
+* Event list screen (filters, availability)
+* Event details screen (poster, times, capacity, registration window)
+* "Join/Leave waiting list" UI hooks
+* User stories: US 01.01.01-04, 01.05.04-05
+
+Erika - QR Code Scanning Flow & Admin Tools
+* QR scanner (ZXing / ML Kit) and deep link to Event Details
+* Handle invalid/expired codes
+* One-tap join waiting list from QR result
+* User stories: US 01.06.01-02, 01.01.01 (QR), 02.01.01, 03.01.01-07.01
+
+Kaylee - Lottery / Pooling System (Core Logic)
+* Random selection algorithm (draw winners, replacements)
+* State transitions: waiting → invited → accepted/declined → cancelled
+* Ensure fairness rules are documented and testable
+* User stories: US 01.05.01-05, 02.05.02-03
+
+Himesh - Organizer Tools
+* Create/edit event (registration period, capacity, optional limit)
+* Upload/update poster image (Firebase Storage)
+* View entrants, choose N winners, draw replacement, export CSV
+* User stories: US 02.01.04, 02.02.01-03, 02.03.01, 02.04.01-02, 02.06.01-05
+
+Farhan - Notifications & Check-in
+* Push notifications (win/lose, invites, broadcast messages)
+* Real-time check-in status updates for attendees
+* Opt-out preferences and notification logs
+* User stories: US 01.04.01-03, 02.05.01, 02.07.01-03, 03.08.01
+
+Work Balance Guidelines:
+* Each person delivers at least: 1–2 screens (UI), 1 service layer feature (Firebase read/write), 1 set of tests or documented acceptance criteria
+* Lead/Integrator gets fewer screens to compensate for integration/merge support
 
 ## Project Milestones
 Will be updated as we go,
