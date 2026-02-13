@@ -1,4 +1,4 @@
-This page will contain all the user stories along with their story points and risk levels. TODO: Edit the risk levels and story points according to what you believe they are- to do : add links to issues.
+This page will contain all the user stories along with their story points and risk levels. TODO: Edit the risk levels and story points according to what you believe they are.
 
 **Risk level**
 
