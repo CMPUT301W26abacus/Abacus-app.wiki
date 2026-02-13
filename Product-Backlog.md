@@ -17,7 +17,7 @@ This page will contain all the user stories along with their story points and ri
 
 | User Role | User Story Code | User Story Description | Risk Level | Story Points |
 |-----------|----------------|------------------------|------------|--------------|
-| Entrant | [US 01.01.01](URL_HERE) | As an entrant, I want to join the waiting list for a specific event | TBD | TBD |
+| Entrant | [US 01.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/56) | As an entrant, I want to join the waiting list for a specific event | TBD | TBD |
 | Entrant | [US 01.01.02](https://github.com/CMPUT301W26abacus/Abacus/issues/12) | As an entrant, I want to leave the waiting list for a specific event | TBD | TBD |
 | Entrant | [US 01.01.03](https://github.com/CMPUT301W26abacus/Abacus/issues/13) | As an entrant, I want to be able to see a list of events that I can join the waiting list for. | TBD | TBD |
 | Entrant | [US 01.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/14) | As an entrant, I want to filter events based on my interests and availability. | TBD | TBD |
@@ -61,6 +61,7 @@ This page will contain all the user stories along with their story points and ri
 | Admin | [US 03.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/52) | As an administrator, I want to be able to browse events. | TBD | TBD |
 | Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | TBD | TBD |
 | Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | TBD | TBD |
+| Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/58) | As an administrator I want to remove organizers that violate app policy. | TBD | TBD |
 | Admin | [US 03.08.01](https://github.com/CMPUT301W26abacus/Abacus/issues/55) | As an administrator, I want to review logs of all notifications sent to entrants by organizers. | TBD | TBD |
 
 
