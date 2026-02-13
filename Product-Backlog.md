@@ -61,7 +61,7 @@ This page will contain all the user stories along with their story points and ri
 | Admin | [US 03.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/52) | As an administrator, I want to be able to browse events. | TBD | TBD |
 | Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | TBD | TBD |
 | Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | TBD | TBD |
-| Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/58) | As an administrator I want to remove organizers that violate app policy. | TBD | TBD |
+| Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/57) | As an administrator I want to remove organizers that violate app policy. | TBD | TBD |
 | Admin | [US 03.08.01](https://github.com/CMPUT301W26abacus/Abacus/issues/55) | As an administrator, I want to review logs of all notifications sent to entrants by organizers. | TBD | TBD |
 
 
