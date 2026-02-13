@@ -1,4 +1,19 @@
-This page will contain all the user stories along with their story points and risk levels. TODO: Edit the risk levels and story points according to what you believe they are- to do : add links to issues
+This page will contain all the user stories along with their story points and risk levels. TODO: Edit the risk levels and story points according to what you believe they are- to do : add links to issues.
+
+**Risk level**
+
+- **Low**: Small change. Limited scope. Low chance of major rework.
+- **Medium**: Some complexity or dependencies. Moderate chance of rework.
+- **High**: Complex feature, new/unknown tech, or many dependencies. High chance of rework or blockers.
+
+**Story points** (relative effort)
+
+- **1**: Tiny. Straightforward. A few small edits.
+- **2**: Small. One clear task.
+- **3**: Medium. A few steps and some testing.
+- **5**: Large. Multiple components or tricky edge cases.
+- **8**: Very large. Needs breakdown into smaller stories.
+- **13**: Too large. Must be split before implementation.
 
 | User Role | User Story Code | User Story Description | Risk Level | Story Points |
 |-----------|----------------|------------------------|------------|--------------|
