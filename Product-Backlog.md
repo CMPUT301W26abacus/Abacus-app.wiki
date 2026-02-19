@@ -18,7 +18,7 @@ This page will contain all the user stories along with their story points and ri
 | User Role | User Story Code | User Story Description | Risk Level | Story Points |
 |-----------|----------------|------------------------|------------|--------------|
 | Entrant | [US 01.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/56) | As an entrant, I want to join the waiting list for a specific event | Medium | 5 |
-| Entrant | [US 01.01.02](https://github.com/CMPUT301W26abacus/Abacus/issues/12) | As an entrant, I want to leave the waiting list for a specific event | TBD | TBD |
+| Entrant | [US 01.01.02](https://github.com/CMPUT301W26abacus/Abacus/issues/12) | As an entrant, I want to leave the waiting list for a specific event | Medium | 3 |
 | Entrant | [US 01.01.03](https://github.com/CMPUT301W26abacus/Abacus/issues/13) | As an entrant, I want to be able to see a list of events that I can join the waiting list for. | TBD | TBD |
 | Entrant | [US 01.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/14) | As an entrant, I want to filter events based on my interests and availability. | TBD | TBD |
 | Entrant | [US 01.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/15) | As an entrant, I want to provide my personal information such as name, email and optional phone number in the app | TBD | TBD |
