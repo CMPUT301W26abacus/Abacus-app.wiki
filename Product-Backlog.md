@@ -15,6 +15,7 @@ This page will contain all the user stories along with their story points and ri
 - **8**: Very large. Needs breakdown into smaller stories.
 - **13**: Too large. Must be split before implementation.
 
+
 | User Role | User Story Code | User Story Description | Risk Level | Story Points | Half-way Checkpoint Release |
 |-----------|----------------|------------------------|------------|--------------|--------------------|
 | Entrant | [US 01.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/56) | As an entrant, I want to join the waiting list for a specific event | Medium | 5 | TBD |
