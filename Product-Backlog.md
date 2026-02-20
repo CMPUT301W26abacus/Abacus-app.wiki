@@ -37,21 +37,21 @@ This page will contain all the user stories along with their story points and ri
 | Entrant | [US 01.06.02](https://github.com/CMPUT301W26abacus/Abacus/issues/28) | As an entrant I want to be able to be sign up for an event by from the event details. | TBD | TBD |
 | Entrant | [US 01.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/29) | As an entrant, I want to be identified by my device, so that I don't have to use a username and password. | TBD | TBD |
 | Organizer | [US 02.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/30) | As an organizer I want to create a new event and generate a unique promotional QR code that links to the event description and event poster in the app. | TBD | TBD |
-| Organizer | [US 02.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/31) | As an organizer, I want to set a registration period. | TBD | TBD |
-| Organizer | [US 02.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/32) | As an organizer I want to view the list of entrants who joined my event waiting list | TBD | TBD |
-| Organizer | [US 02.02.02](https://github.com/CMPUT301W26abacus/Abacus/issues/33) | As an organizer I want to see on a map where entrants joined my event waiting list from. | TBD | TBD |
-| Organizer | [US 02.02.03](https://github.com/CMPUT301W26abacus/Abacus/issues/34) | As an organizer I want to enable or disable the geolocation requirement for my event. | TBD | TBD |
-| Organizer | [US 02.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/35) | As an organizer I want to OPTIONALLY limit the number of entrants who can join my waiting list. | TBD | TBD |
-| Organizer | [US 02.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/36) | As an organizer I want to upload an event poster to the event details page to provide visual information to entrants. | TBD | TBD |
-| Organizer | [US 02.04.02](https://github.com/CMPUT301W26abacus/Abacus/issues/37) | As an organizer I want to update an event poster to provide visual information to entrants. | TBD | TBD |
+| Organizer | [US 02.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/31) | As an organizer, I want to set a registration period. | Low | 2 |
+| Organizer | [US 02.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/32) | As an organizer I want to view the list of entrants who joined my event waiting list | Low | 3 |
+| Organizer | [US 02.02.02](https://github.com/CMPUT301W26abacus/Abacus/issues/33) | As an organizer I want to see on a map where entrants joined my event waiting list from. | High | 5 |
+| Organizer | [US 02.02.03](https://github.com/CMPUT301W26abacus/Abacus/issues/34) | As an organizer I want to enable or disable the geolocation requirement for my event. | Low | 1 |
+| Organizer | [US 02.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/35) | As an organizer I want to OPTIONALLY limit the number of entrants who can join my waiting list. | Low | 2 |
+| Organizer | [US 02.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/36) | As an organizer I want to upload an event poster to the event details page to provide visual information to entrants. | Medium | 5 |
+| Organizer | [US 02.04.02](https://github.com/CMPUT301W26abacus/Abacus/issues/37) | As an organizer I want to update an event poster to provide visual information to entrants. | Low | 2 |
 | Organizer | [US 02.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/38) | As an organizer I want to send a notification to chosen entrants to sign up for events. | TBD | TBD |
 | Organizer | [US 02.05.02](https://github.com/CMPUT301W26abacus/Abacus/issues/39) | As an organizer I want to set the system to sample a specified number of attendees to register for the event. | TBD | TBD |
 | Organizer | [US 02.05.03](https://github.com/CMPUT301W26abacus/Abacus/issues/40) | As an organizer I want to be able to draw a replacement applicant from the pooling system when a previously selected applicant cancels or rejects the invitation. | TBD | TBD |
-| Organizer | [US 02.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/41) | As an organizer I want to view a list of all chosen entrants who are invited to apply. | TBD | TBD |
-| Organizer | [US 02.06.02](https://github.com/CMPUT301W26abacus/Abacus/issues/42) | As an organizer I want to see a list of all the cancelled entrants. | TBD | TBD |
-| Organizer | [US 02.06.03](https://github.com/CMPUT301W26abacus/Abacus/issues/43) | As an organizer I want to see a final list of entrants who enrolled for the event. | TBD | TBD |
-| Organizer | [US 02.06.04](https://github.com/CMPUT301W26abacus/Abacus/issues/44) | As an organizer I want to cancel entrants that did not sign up for the event | TBD | TBD |
-| Organizer | [US 02.06.05](https://github.com/CMPUT301W26abacus/Abacus/issues/45) | As an organizer I want to export a final list of entrants who enrolled for the event in CSV format. | TBD | TBD |
+| Organizer | [US 02.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/41) | As an organizer I want to view a list of all chosen entrants who are invited to apply. | Low | 2 |
+| Organizer | [US 02.06.02](https://github.com/CMPUT301W26abacus/Abacus/issues/42) | As an organizer I want to see a list of all the cancelled entrants. | Low | 2 |
+| Organizer | [US 02.06.03](https://github.com/CMPUT301W26abacus/Abacus/issues/43) | As an organizer I want to see a final list of entrants who enrolled for the event. | Low | 2 |
+| Organizer | [US 02.06.04](https://github.com/CMPUT301W26abacus/Abacus/issues/44) | As an organizer I want to cancel entrants that did not sign up for the event | Medium | 3 |
+| Organizer | [US 02.06.05](https://github.com/CMPUT301W26abacus/Abacus/issues/45) | As an organizer I want to export a final list of entrants who enrolled for the event in CSV format. | Medium | 5 |
 | Organizer | [US 02.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/46) | As an organizer I want to send notifications to all entrants on the waiting list | TBD | TBD |
 | Organizer | [US 02.07.02](https://github.com/CMPUT301W26abacus/Abacus/issues/47) | As an organizer I want to send notifications to all selected entrants | TBD | TBD |
 | Organizer | [US 02.07.03](https://github.com/CMPUT301W26abacus/Abacus/issues/48) | As an organizer I want to send a notification to all cancelled entrants | TBD | TBD |
