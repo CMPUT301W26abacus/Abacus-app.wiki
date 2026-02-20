@@ -56,12 +56,12 @@ This page will contain all the user stories along with their story points and ri
 | Organizer | [US 02.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/46) | As an organizer I want to send notifications to all entrants on the waiting list | TBD | TBD | TBD |
 | Organizer | [US 02.07.02](https://github.com/CMPUT301W26abacus/Abacus/issues/47) | As an organizer I want to send notifications to all selected entrants | TBD | TBD | TBD |
 | Organizer | [US 02.07.03](https://github.com/CMPUT301W26abacus/Abacus/issues/48) | As an organizer I want to send a notification to all cancelled entrants | TBD | TBD | TBD |
-| Admin | [US 03.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/49) | As an administrator, I want to be able to remove events. | TBD | TBD | TBD |
-| Admin | [US 03.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove profiles. | TBD | TBD | TBD |
-| Admin | [US 03.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/51) | As an administrator, I want to be able to remove images. | TBD | TBD | TBD |
-| Admin | [US 03.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/52) | As an administrator, I want to be able to browse events. | TBD | TBD | TBD |
-| Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | TBD | TBD | TBD |
-| Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | TBD | TBD | TBD |
-| Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/57) | As an administrator I want to remove organizers that violate app policy. | TBD | TBD | TBD |
+| Admin | [US 03.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/49) | As an administrator, I want to be able to remove events. | low | 1 | TBD |
+| Admin | [US 03.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove profiles. | low | 1 | TBD |
+| Admin | [US 03.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/51) | As an administrator, I want to be able to remove images. | low | 1 | TBD |
+| Admin | [US 03.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/52) | As an administrator, I want to be able to browse events. | low | 1 | TBD |
+| Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | low | 1 | TBD |
+| Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | medium | 5 | TBD |
+| Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/57) | As an administrator I want to remove organizers that violate app policy. | low | 1 | TBD |
 | Admin | [US 03.08.01](https://github.com/CMPUT301W26abacus/Abacus/issues/55) | As an administrator, I want to review logs of all notifications sent to entrants by organizers. | TBD | TBD | TBD |
 
