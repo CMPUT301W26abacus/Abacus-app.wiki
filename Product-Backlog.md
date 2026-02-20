@@ -58,7 +58,7 @@ This page will contain all the user stories along with their story points and ri
 | Organizer | [US 02.07.03](https://github.com/CMPUT301W26abacus/Abacus/issues/48) | As an organizer I want to send a notification to all cancelled entrants | TBD | TBD | TBD |
 | Admin | [US 03.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/49) | As an administrator, I want to be able to remove events. | low | 1 | TBD |
 | Admin | [US 03.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove profiles. | low | 1 | TBD |
-| Admin | [US 03.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/51) | As an administrator, I want to be able to remove images. | low | 1 | TBD |
+| Admin | [US 03.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove images. | low | 1 | TBD |
 | Admin | [US 03.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/52) | As an administrator, I want to be able to browse events. | low | 1 | TBD |
 | Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | low | 1 | TBD |
 | Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | medium | 5 | TBD |
