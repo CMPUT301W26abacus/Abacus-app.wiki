@@ -2,6 +2,7 @@ Add your CRC cards here
 
 ### 1. EventRepository
 **Owner:** Himesh
+
 **Description:** Centralized data access layer for event data.
 
 | Responsibilities | Collaborators |
@@ -14,6 +15,7 @@ Add your CRC cards here
 
 ### 2. EventRemoteDataSource
 **Owner:** Himesh
+
 **Description:** Handles direct network communication with Firebase Firestore for events.
 
 | Responsibilities | Collaborators |
@@ -23,6 +25,7 @@ Add your CRC cards here
 
 ### 3. StorageRepository
 **Owner:** Himesh
+
 **Description:** Centralized data access layer for Firebase Storage media files.
 
 | Responsibilities | Collaborators |
@@ -35,6 +38,7 @@ Add your CRC cards here
 
 ### 4. CreateEventViewModel
 **Owner:** Himesh
+
 **Description:** Manages UI state and business logic for the event creation process. 
 
 | Responsibilities | Collaborators |
@@ -47,6 +51,7 @@ Add your CRC cards here
 
 ### 5. CreateEventFragment
 **Owner:** Himesh
+
 **Description:** UI Controller for the event creation screen.
 
 | Responsibilities | Collaborators |
@@ -58,6 +63,7 @@ Add your CRC cards here
 
 ### 6. ManageEventViewModel
 **Owner:** Himesh
+
 **Description:** Manages UI state and business logic for tracking entrants and finalizing the lottery.
 
 | Responsibilities | Collaborators |
@@ -70,6 +76,7 @@ Add your CRC cards here
 
 ### 7. ManageEventFragment
 **Owner:** Himesh
+
 **Description:** UI Controller for the active event management screen.
 
 | Responsibilities | Collaborators |
