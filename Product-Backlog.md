@@ -26,9 +26,9 @@ This page will contain all the user stories along with their story points and ri
 | Entrant | [US 01.02.02](https://github.com/CMPUT301W26abacus/Abacus/issues/16) | As an entrant I want to update information such as name, email and contact information on my profile | TBD | TBD | TBD |
 | Entrant | [US 01.02.03](https://github.com/CMPUT301W26abacus/Abacus/issues/17) | As an entrant, I want to have a history of events I have registered for, whether I was selected or not. | TBD | TBD | TBD |
 | Entrant | [US 01.02.04](https://github.com/CMPUT301W26abacus/Abacus/issues/18) | As an entrant, I want to delete my profile if I no longer wish to use the app. | TBD | TBD | TBD |
-| Entrant | [US 01.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/19) | As an entrant I want to receive notification when I am chosen to participate from the waiting list (when I "win" the lottery) | TBD | TBD | TBD |
-| Entrant | [US 01.04.02](https://github.com/CMPUT301W26abacus/Abacus/issues/20) | As an entrant I want to receive notification of when I am not chosen on the app (when I "lose" the lottery) | TBD | TBD | TBD |
-| Entrant | [US 01.04.03](https://github.com/CMPUT301W26abacus/Abacus/issues/21) | As an entrant I want to opt out of receiving notifications from organizers and admins | TBD | TBD | TBD |
+| Entrant | [US 01.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/19) | As an entrant I want to receive notification when I am chosen to participate from the waiting list (when I "win" the lottery) | Medium | 5 | TBD |
+| Entrant | [US 01.04.02](https://github.com/CMPUT301W26abacus/Abacus/issues/20) | As an entrant I want to receive notification of when I am not chosen on the app (when I "lose" the lottery) | Low | 3 | TBD |
+| Entrant | [US 01.04.03](https://github.com/CMPUT301W26abacus/Abacus/issues/21) | As an entrant I want to opt out of receiving notifications from organizers and admins | Low | 2 | TBD |
 | Entrant | [US 01.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/22) | As an entrant I want another chance to be chosen from the waiting list if a selected user declines an invitation to sign up. | Low | 3 | No |
 | Entrant | [US 01.05.02](https://github.com/CMPUT301W26abacus/Abacus/issues/23) | As an entrant I want to be able to accept the invitation to register/sign up when chosen to participate in an event. | Low | 2 | Yes |
 | Entrant | [US 01.05.03](https://github.com/CMPUT301W26abacus/Abacus/issues/24) | As an entrant I want to be able to decline an invitation when chosen to participate in an event. | Low | 2 | Yes |
@@ -45,7 +45,7 @@ This page will contain all the user stories along with their story points and ri
 | Organizer | [US 02.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/35) | As an organizer I want to OPTIONALLY limit the number of entrants who can join my waiting list. | Low | 2 | Yes |
 | Organizer | [US 02.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/36) | As an organizer I want to upload an event poster to the event details page to provide visual information to entrants. | Medium | 5 | Yes |
 | Organizer | [US 02.04.02](https://github.com/CMPUT301W26abacus/Abacus/issues/37) | As an organizer I want to update an event poster to provide visual information to entrants. | Low | 2 | No |
-| Organizer | [US 02.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/38) | As an organizer I want to send a notification to chosen entrants to sign up for events. | TBD | TBD | TBD |
+| Organizer | [US 02.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/38) | As an organizer I want to send a notification to chosen entrants to sign up for events. | Medium | 5 | TBD |
 | Organizer | [US 02.05.02](https://github.com/CMPUT301W26abacus/Abacus/issues/39) | As an organizer I want to set the system to sample a specified number of attendees to register for the event. | Medium | 3 | Yes |
 | Organizer | [US 02.05.03](https://github.com/CMPUT301W26abacus/Abacus/issues/40) | As an organizer I want to be able to draw a replacement applicant from the pooling system when a previously selected applicant cancels or rejects the invitation. | Medium | 3 | No |
 | Organizer | [US 02.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/41) | As an organizer I want to view a list of all chosen entrants who are invited to apply. | Low | 2 | No |
@@ -53,9 +53,9 @@ This page will contain all the user stories along with their story points and ri
 | Organizer | [US 02.06.03](https://github.com/CMPUT301W26abacus/Abacus/issues/43) | As an organizer I want to see a final list of entrants who enrolled for the event. | Low | 2 | No |
 | Organizer | [US 02.06.04](https://github.com/CMPUT301W26abacus/Abacus/issues/44) | As an organizer I want to cancel entrants that did not sign up for the event | Medium | 3 | No |
 | Organizer | [US 02.06.05](https://github.com/CMPUT301W26abacus/Abacus/issues/45) | As an organizer I want to export a final list of entrants who enrolled for the event in CSV format. | Medium | 5 | No |
-| Organizer | [US 02.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/46) | As an organizer I want to send notifications to all entrants on the waiting list | TBD | TBD | TBD |
-| Organizer | [US 02.07.02](https://github.com/CMPUT301W26abacus/Abacus/issues/47) | As an organizer I want to send notifications to all selected entrants | TBD | TBD | TBD |
-| Organizer | [US 02.07.03](https://github.com/CMPUT301W26abacus/Abacus/issues/48) | As an organizer I want to send a notification to all cancelled entrants | TBD | TBD | TBD |
+| Organizer | [US 02.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/46) | As an organizer I want to send notifications to all entrants on the waiting list | Low | 2 | TBD |
+| Organizer | [US 02.07.02](https://github.com/CMPUT301W26abacus/Abacus/issues/47) | As an organizer I want to send notifications to all selected entrants | Low | 2 | TBD |
+| Organizer | [US 02.07.03](https://github.com/CMPUT301W26abacus/Abacus/issues/48) | As an organizer I want to send a notification to all cancelled entrants | Low | 2 | TBD |
 | Admin | [US 03.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/49) | As an administrator, I want to be able to remove events. | low | 1 | TBD |
 | Admin | [US 03.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove profiles. | low | 1 | TBD |
 | Admin | [US 03.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove images. | low | 1 | TBD |
@@ -63,5 +63,5 @@ This page will contain all the user stories along with their story points and ri
 | Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | low | 1 | TBD |
 | Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | medium | 5 | TBD |
 | Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/57) | As an administrator I want to remove organizers that violate app policy. | low | 1 | TBD |
-| Admin | [US 03.08.01](https://github.com/CMPUT301W26abacus/Abacus/issues/55) | As an administrator, I want to review logs of all notifications sent to entrants by organizers. | TBD | TBD | TBD |
+| Admin | [US 03.08.01](https://github.com/CMPUT301W26abacus/Abacus/issues/55) | As an administrator, I want to review logs of all notifications sent to entrants by organizers. | High | 8 | TBD |
 
