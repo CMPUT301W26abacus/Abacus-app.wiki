@@ -18,10 +18,10 @@ This page will contain all the user stories along with their story points and ri
 
 | User Role | User Story Code | User Story Description | Risk Level | Story Points | Half-way Checkpoint Release |
 |-----------|----------------|------------------------|------------|--------------|--------------------|
-| Entrant | [US 01.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/56) | As an entrant, I want to join the waiting list for a specific event | Medium | 5 | TBD |
-| Entrant | [US 01.01.02](https://github.com/CMPUT301W26abacus/Abacus/issues/12) | As an entrant, I want to leave the waiting list for a specific event | Medium | 3 | TBD |
-| Entrant | [US 01.01.03](https://github.com/CMPUT301W26abacus/Abacus/issues/13) | As an entrant, I want to be able to see a list of events that I can join the waiting list for. | High | 8 | TBD |
-| Entrant | [US 01.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/14) | As an entrant, I want to filter events based on my interests and availability. | High | 8 | TBD |
+| Entrant | [US 01.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/56) | As an entrant, I want to join the waiting list for a specific event | Medium | 5 | Yes |
+| Entrant | [US 01.01.02](https://github.com/CMPUT301W26abacus/Abacus/issues/12) | As an entrant, I want to leave the waiting list for a specific event | Medium | 3 | Yes |
+| Entrant | [US 01.01.03](https://github.com/CMPUT301W26abacus/Abacus/issues/13) | As an entrant, I want to be able to see a list of events that I can join the waiting list for. | High | 8 | Yes |
+| Entrant | [US 01.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/14) | As an entrant, I want to filter events based on my interests and availability. | High | 8 | Yes |
 | Entrant | [US 01.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/15) | As an entrant, I want to provide my personal information such as name, email and optional phone number in the app | TBD | TBD | TBD |
 | Entrant | [US 01.02.02](https://github.com/CMPUT301W26abacus/Abacus/issues/16) | As an entrant I want to update information such as name, email and contact information on my profile | TBD | TBD | TBD |
 | Entrant | [US 01.02.03](https://github.com/CMPUT301W26abacus/Abacus/issues/17) | As an entrant, I want to have a history of events I have registered for, whether I was selected or not. | TBD | TBD | TBD |
