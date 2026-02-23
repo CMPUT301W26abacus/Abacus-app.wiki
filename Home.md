@@ -20,7 +20,7 @@ A simple, attractive, and easy-to-use Android application that allows people to 
 
 ### DUE 02/23
 * [Product Backlog](https://github.com/CMPUT301W26abacus/Abacus-app/wiki/Product-Backlog)
-* User Interface Mockups ➡ Storyboard 
+* [User Interface Mockups ➡ Storyboard](https://github.com/CMPUT301W26abacus/Abacus-app/wiki/User-Interface-Mockups-and-Storyboard-Sequences)
 * [Object-Oriented Analysis](https://github.com/CMPUT301W26abacus/Abacus-app/wiki/CRC-Cards)
 
 ## Project Milestones
