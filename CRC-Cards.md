@@ -85,3 +85,17 @@ Add your CRC cards here
 | Display a map UI plotting where entrants joined from. | |
 | Handle UI clicks for cancelling entrants. | |
 | Handle UI clicks to trigger the CSV export. | |
+
+### 8. EventListFragment
+**Owner:** Summayah
+
+**Description:** UI controller responsible for displaying and managing the list of available events for entrants.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display list of available events to entrants. | `EventListViewModel` |
+| Allow users to browse and filter available events. | RecyclerView Adapter (`item_event.xml`) |
+| Navigate to Event Detail screen upon event selection. | `NavController` |
+| Observe event data updates from ViewModel. | `EventRepository` |
+| Bind event data to UI components in `fragment_event_list.xml`. | |
+
