@@ -93,9 +93,48 @@ Add your CRC cards here
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Display list of available events to entrants. | `EventListViewModel` |
-| Allow users to browse and filter available events. | RecyclerView Adapter (`item_event.xml`) |
-| Navigate to Event Detail screen upon event selection. | `NavController` |
-| Observe event data updates from ViewModel. | `EventRepository` |
-| Bind event data to UI components in `fragment_event_list.xml`. | |
+| Show a list of available events to the user. | `EventListViewModel` |
+| Allow users to browse or filter events. | RecyclerView Adapter (`item_event.xml`) |
+| Open the Event Detail screen when an event is selected. | `NavController` |
+| Receive event data from the ViewModel. | `EventRepository` |
+| Display event data in `fragment_event_list.xml`. | |
 
+### 9. EventListViewModel
+**Owner:** Summayah
+
+**Description:** Manages and prepares event list data for the EventListFragment UI.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Retrieve list of events from repository. | `EventRepository` |
+| Provide LiveData of events to UI layer. | `EventListFragment` |
+| Handle filtering for event display. | `EventRemoteDataSource` |
+| Maintain UI-related data across configuration changes. | |
+
+### 10. EventDetailFragment
+**Owner:** Summayah
+
+**Description:** Displays detailed information about a selected event and allows users to manage their waitlist status.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Show detailed event information. | `EventDetailViewModel` |
+| Show registration window and availability. | |
+| Allow the user to join the waiting list. | `RegistrationRepository` |
+| Allow the user to leave the waiting list. | |
+| Receive updates from the ViewModel. | `EventRepository` |
+| Display data in `fragment_event_detail.xml`. | `NavController` |
+
+### 11. EventDetailViewModel
+**Owner:** Summayah
+
+**Description:** Handles event details and waitlist actions for the EventDetailFragment.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Get detailed event data from the repository. | `EventRepository` |
+| Manage joining the waiting list. | `RegistrationRepository` |
+| Manage leaving the waiting list. | |
+| Update the user’s waitlist status. | `EventDetailFragment` |
+| Send updated data to the UI using LiveData. | |
+| Keep event data during screen changes. | |
