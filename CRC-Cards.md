@@ -148,7 +148,7 @@
 | Store notification ID, recipient ID, and event ID. | |
 | Store message content and notification type. | |
 | Store timestamp and read/unread status. | |
-| Provide structured notification data to other layers. | `NotificationRepository` |
+| Map Firestore documents to Java objects. | |
 | Represent a single notification entity in the system. | |
 
 ### 13. NotificationRemoteDataSource
