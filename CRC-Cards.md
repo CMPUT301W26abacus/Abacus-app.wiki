@@ -237,7 +237,7 @@
 | Present audit information for review. | |
 
 
-### 19. QRScanFragment
+### 20. QRScanFragment
 **Owner:** Erika
 
 **Description:** UI controller for the QR code scanning screen, accessed via a scan button on the main page.
@@ -252,7 +252,7 @@
 
 ---
 
-### 20. QRScanViewModel
+### 21. QRScanViewModel
 **Owner:** Erika
 
 **Description:** Manages business logic for resolving scanned QR codes into event destinations.
@@ -267,7 +267,7 @@
 
 ---
 
-### 21. AdminBrowseFragment
+### 22. AdminBrowseFragment
 **Owner:** Erika
 
 **Description:** UI controller for the admin browsing screen, allowing administrators to view and manage events, profiles, and images.
@@ -284,7 +284,7 @@
 
 ---
 
-### 22. AdminViewModel
+### 23. AdminViewModel
 **Owner:** Erika
 
 **Description:** Manages data fetching and admin action logic for the AdminBrowseFragment.
@@ -300,7 +300,7 @@
 | Expose filtered lists (events, profiles, images) as LiveData to the UI. | |
 
 
-### 23. SplashActivity
+### 24. SplashActivity
 **Owner:** Dyna
 
 ****Description:**** Entry point of the app. Silently initializes device identity and routes the user to the correct screen based on their profile status.
@@ -315,7 +315,7 @@ Route to home screen if returning user. |  
 
 ****Ref:**** US 01.07.01</p>
 
-### 24. UserRepository
+### 25. UserRepository
 ****Owner:**** Dyna
 
 ****Description****: Single source of truth for all user identity and profile data. The only class in the app that coordinates between local storage, Firebase Auth, and Firestore for user-related operations.
@@ -332,7 +332,7 @@ Return the current user ID to any caller (getCurrentUserId()).
 
 ****Ref:**** US 01.07.01, US 01.02.01–04
 
-### 25: UserLocalDataSource
+### 26: UserLocalDataSource
 
 ****Owner:**** Dyna
 
@@ -347,7 +347,7 @@ Return null if no UUID has been saved yet. |  
 
 ****Ref:**** US 01.07.01
 
-### 26. UserRemoteDataSource
+### 27. UserRemoteDataSource
 
 ****Owner:**** Dyna
 
@@ -362,7 +362,7 @@ Soft delete a user document by setting deletedAt timestamp (deleteUser()). |  
 
 Ref: US 01.02.01–04
 
-### 27. ProfileViewModel
+### 28. ProfileViewModel
 ****Owner:**** Dyna
 
 Description: Holds all business logic and state for the profile screen. Sits between ProfileFragment and UserRepository so the fragment never touches data directly.
@@ -380,7 +380,7 @@ Expose saving state to disable the Save button during a write. |  
 
 ****Ref:**** US 01.07.01, US 01.02.01–04
 
-### 28. ProfileFragment
+### 29. ProfileFragment
 Owner: Dyna
 
 Description: The profile screen UI. Displays input fields and observes LiveData from ProfileViewModel. Contains no business logic or data access of its own.
@@ -396,7 +396,7 @@ Clear all fields and show empty state after deletion. |  
 
 ****Ref:**** US 01.02.01–04
 
-### 28. RegistrationHistoryFragment
+### 30. RegistrationHistoryFragment
 Owner: Dyna
 Description: Displays a scrollable list of the current user's past event registrations and their lottery outcomes. Shows an empty state when no registrations exist.
 
@@ -409,7 +409,7 @@ Observe list LiveData from ViewModel and refresh RecyclerView. |  
 
 Ref: US 01.02.03
 
-### 29. RegistrationHistoryViewModel
+### 31. RegistrationHistoryViewModel
 ****Owner:**** Dyna
 
 ****Description:**** Fetches and holds the current user's registration history from Firestore. Maps raw status strings to human-readable display labels before exposing them to the fragment.<
@@ -422,7 +422,7 @@ Map status strings to display labels (waitlisted → "On Waitlist", selected →
 
 ****Ref:**** US 01.02.03
 
-### 30. User (Data Model)
+### 32. User (Data Model)
 Owner:  Dyna
 
 Description:Plain data class representing a user document in Firestore. No logic — only holds fields and maps to and from Firestore documents. Required empty constructor is included for Firestore deserialization.
