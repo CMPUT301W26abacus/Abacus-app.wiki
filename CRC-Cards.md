@@ -138,3 +138,8 @@ Add your CRC cards here
 | Update the user’s waitlist status. | `EventDetailFragment` |
 | Send updated data to the UI using LiveData. | |
 | Keep event data during screen changes. | |
+
+### 12. Notification
+**Owner:** Farhan
+
+**Description:** Represents a notification data object containing message details, recipient information, event reference, timestamp, and read status.
