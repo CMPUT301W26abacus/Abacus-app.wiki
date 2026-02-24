@@ -14,5 +14,15 @@
 ### 1.  Lottery Result Notification (User Stories: 01.04.01, 01.04.02, 02.05.01)
 <img width="442" height="614" alt="flow1" src="https://github.com/user-attachments/assets/22df6545-69f5-4533-ab8c-1a505bb7e7e8" />
 
+### 2.  Organizer Broadcast Notification (User Stories: 02.07.01, 02.07.02, 02.07.03)
+<img width="857" height="775" alt="flow2" src="https://github.com/user-attachments/assets/887913f2-2b3d-4858-892e-ee1b3a22b3ca" />
 
+### 3.  Entrant Notification Preferences (User Story: 01.04.03)
+<img width="970" height="538" alt="flow3" src="https://github.com/user-attachments/assets/c1087d7e-3f25-4bac-af00-87333619272e" />
+
+### 4.  Real-Time Check-In
+<img width="1044" height="448" alt="flow4" src="https://github.com/user-attachments/assets/ae24e512-6c21-49d2-b575-529f3471ca67" />
+
+### 5.  Admin Notification Log Review (User Story: 03.08.01)
+<img width="1030" height="429" alt="flow5" src="https://github.com/user-attachments/assets/ba861666-0041-49fd-bba2-c1c7f782598d" />
 
