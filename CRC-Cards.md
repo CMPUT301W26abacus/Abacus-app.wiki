@@ -232,3 +232,65 @@ Add your CRC cards here
 | Forward notification data when tapped. | `NotificationRepository` |
 | Trigger in-app updates if needed. | |
 
+### 19. QRScanFragment
+**Owner:** Erika
+
+**Description:** UI controller for the QR code scanning screen, accessed via a scan button on the main page.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display camera viewfinder UI for scanning QR codes (US 01.06.01). | `QRScanViewModel` |
+| Trigger the QR scan library (ZXing / ML Kit) to decode a scanned code. | ZXing / ML Kit |
+| Pass scanned QR data to the ViewModel for resolution. | `NavController` |
+| Navigate to the Event Detail screen on a successful scan. | |
+| Display an error message for invalid or expired QR codes. | |
+
+---
+
+### 20. QRScanViewModel
+**Owner:** Erika
+
+**Description:** Manages business logic for resolving scanned QR codes into event destinations.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Receive raw QR code data and extract the encoded event ID or deep link. | `EventRepository` |
+| Validate that the scanned code corresponds to an existing, active event. | `QRScanFragment` |
+| Fetch event details by ID to confirm the event is accessible. | `Event` (Model) |
+| Handle invalid or expired code states and expose error to the UI. | |
+| Expose the resolved event ID to the Fragment for navigation. | |
+
+---
+
+### 21. AdminBrowseFragment
+**Owner:** Erika
+
+**Description:** UI controller for the admin browsing screen, allowing administrators to view and manage events, profiles, and images.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display a list of all events with title, date/time, location, and optional poster (US 03.04.01). | `AdminViewModel` |
+| Display a list of all user profiles including name, email, and event history (US 03.05.01). | `NavController` |
+| Display a list of all uploaded images with event name, organizer, and date posted (US 03.06.01). | RecyclerView Adapter |
+| Provide a filter UI to switch between viewing organizers and participants (US 03.05.01). | |
+| Show a confirmation dialog fragment before executing remove actions on events (US 03.01.01), profiles (US 03.02.01, 03.07.01), and images (US 03.03.01). | |
+| Delegate remove actions to the ViewModel upon confirmation. | |
+| Navigate to Event Detail screen when an admin taps an event (US 03.04.01). | |
+
+---
+
+### 22. AdminViewModel
+**Owner:** Erika
+
+**Description:** Manages data fetching and admin action logic for the AdminBrowseFragment.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Fetch all events for admin browsing (US 03.04.01). | `EventRepository` |
+| Fetch all user profiles for admin browsing (US 03.05.01). | `UserRepository` |
+| Fetch all uploaded images for admin moderation (US 03.06.01). | `StorageRepository` |
+| Execute event deletion on admin confirmation (US 03.01.01). | `RegistrationRepository` |
+| Execute profile deletion for entrants and organizers on admin confirmation (US 03.02.01, 03.07.01). | `AdminBrowseFragment` |
+| Execute image deletion on admin confirmation (US 03.03.01). | |
+| Expose filtered lists (events, profiles, images) as LiveData to the UI. | |
+
