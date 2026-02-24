@@ -157,28 +157,78 @@ Add your CRC cards here
 
 **Description:** Handles all Firestore operations related to storing and retrieving notification data.
 
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Write notification records to Firestore. | Firebase Firestore |
+| Retrieve notifications for a specific user. | |
+| Retrieve notification logs for admin. | |
+| Perform Firestore filtering queries. | |
+| Return remote data results to the repository. | `NotificationRepository` |
+
 ### 14. NotificationRepository
 **Owner:** Farhan
 
 **Description:** Coordinates notification business logic and manages communication between the ViewModel and remote data source.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Send notifications to chosen entrants. | `RegistrationRepository` |
+| Send notifications to waiting list entrants. | |
+| Send notifications to selected entrants. | |
+| Send notifications to cancelled entrants. | |
+| Retrieve notification logs. | `NotificationRemoteDataSource` |
+| Apply business rules before sending notifications. | `UserRepository` |
+| Provide notification data to the ViewModel. | `NotificationViewModel` |
 
 ### 15. NotificationViewModel
 **Owner:** Farhan
 
 **Description:** Handles notification data for the UI and communicates with the repository to fetch and send notifications.
 
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Retrieve notifications from the repository. | `NotificationRepository` |
+| Trigger notification sending actions. | |
+| Expose notification list data to the UI. | `NotificationListFragment` |
+| Handle notification preference updates. | `UserRepository` |
+| Maintain UI state for notification screens. | `OrganizerNotifyFragment` |
+
 ### 16. NotificationListFragment
 **Owner:** Farhan
 
 **Description:** Displays the list of notifications and handles user interactions within the notification screen.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display the list of notifications. | `NotificationViewModel` |
+| Observe notification data changes. | |
+| Handle user interaction when tapping a notification. | |
+| Navigate to related event details. | Navigation Component |
+| Display empty or error states. | |
 
 ### 17. OrganizerNotifyFragment
 **Owner:** Farhan
 
 **Description:** Provides the UI for organizers to compose and send notifications to specific groups of entrants.
 
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display notification composition UI. | `NotificationViewModel` |
+| Allow organizer to select target group. | |
+| Collect title and message input. | |
+| Trigger notification sending action. | |
+| Display success or error feedback. | |
+
 ### 18. AbacusMessagingService
 **Owner:** Farhan
 
 **Description:** Receives Firebase Cloud Messaging push notifications and displays them at the system level.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Receive push notifications from Firebase. | Firebase Messaging |
+| Display system-level notifications. | Android Notification Manager |
+| Handle foreground and background message behavior. | |
+| Forward notification data when tapped. | `NotificationRepository` |
+| Trigger in-app updates if needed. | |
 
