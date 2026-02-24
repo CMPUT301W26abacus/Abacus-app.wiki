@@ -28,3 +28,7 @@
 
 ## Entrant Event Registration and Lottery Guidelines (Summmayah)
 **User Stories Covered:** US 01.01.01, US 01.01.02, US 01.01.03, US 01.01.04, US 01.05.05
+
+### 1.  Browsing and Filtering Events
+<img width="584" height="530" alt="filterviewfinal drawio" src="https://github.com/user-attachments/assets/ae3439c5-fc42-4527-878b-ceebcdd87800" />
+
