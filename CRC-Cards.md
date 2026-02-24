@@ -475,10 +475,9 @@ Ref: US 01.07.01, US 01.02.01–04
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Provides UI for an entrant to join a waitlist. | `WaitlistViewModel` |
-| Provides UI for an entrant to join a waitlist. | `EventDetailFragment` |
-| Prompts users to sign in before joining a waitlist. | `ManageEventFragment` |
-| Alerts a user if they are already on the waitlist. | |
+| Allows an event organizer to view a list of entrants who joined the waitlist. | `WaitlistViewModel` |
+| Allows and organizer to cancel a entrant who did not sign up. | `EventDetailFragment` |
+| Allows an organizer to view who is invited to sign up. | `ManageEventFragment` |
 
 ### 36. WaitlistViewModel
 **Owner:** Kaylee
