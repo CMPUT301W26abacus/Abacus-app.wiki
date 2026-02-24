@@ -26,3 +26,5 @@
 ### 5.  Admin Notification Log Review (User Story: 03.08.01)
 <img width="1030" height="429" alt="flow5" src="https://github.com/user-attachments/assets/ba861666-0041-49fd-bba2-c1c7f782598d" />
 
+## Entrant Event Registration and Lottery Guidelines (Summmayah)
+**User Stories Covered:** US 01.01.01, US 01.01.02, US 01.01.03, US 01.01.04, US 01.05.05
