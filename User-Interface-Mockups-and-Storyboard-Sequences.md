@@ -29,6 +29,18 @@
 ## Entrant Event Registration and Lottery Guidelines (Summmayah)
 **User Stories Covered:** US 01.01.01, US 01.01.02, US 01.01.03, US 01.01.04, US 01.05.05
 
-### 1.  Browsing and Filtering Events
+### 1.  Browsing and Filtering Events (User Stories: US 01.01.03, US 01.01.04)
 <img width="584" height="530" alt="filterviewfinal drawio" src="https://github.com/user-attachments/assets/ae3439c5-fc42-4527-878b-ceebcdd87800" />
 
+### 2.  Viewing Event Waitlist Information (User Story: US 01.05.04)
+<img width="642" height="532" alt="waitlistnumfinal" src="https://github.com/user-attachments/assets/3221706a-c770-43eb-a9ed-7cbce34180aa" />
+
+### 3.  Viewing Lottery Selection Guidelines (User Story: US 01.05.05)
+<img width="730" height="640" alt="lotteryguidelines drawio" src="https://github.com/user-attachments/assets/852ce894-b6f8-4537-a97d-124508672541" />
+
+### 4.  Joining the Waiting List (User Story: US 01.01.01)
+<img width="1100" height="744" alt="Joining the Waiting List drawio" src="https://github.com/user-attachments/assets/fa78fff2-ef70-44ed-a602-61f21942198c" />
+
+### 5.  Leave the Waiting List (User Story: US 01.01.02
+<img width="942" height="744" alt="LeaveWaitlist drawio" src="https://github.com/user-attachments/assets/5936a6aa-2777-4c37-adb4-2f226e035718" />
+)
