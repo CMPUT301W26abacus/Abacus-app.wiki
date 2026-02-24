@@ -447,11 +447,11 @@ Ref: US 01.07.01, US 01.02.01–04
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | Add an entrant to the waitlist of the event (`joinWaitlist()`). | `RegistrationRemoteDataSource` |
-| Remove an entrant from the waitlist of the event (`leaveWaitlist()`). | |
-| Run the random selection algorithm to choose which waitlisted users recieve invites (`runLottery()`). | |
-| Invite one new random waitlisted entrant when an invitation is declined (`drawReplacement()`). | |
-| Update the status when a user accepts an invitation (`acceptInvitation()`). | |
-| Update the status when a user declines an invitation (`declineInvitation()`).  | |
+| Remove an entrant from the waitlist of the event (`leaveWaitlist()`). | `RegistrationHistoryViewModel` |
+| Run the random selection algorithm to choose which waitlisted users recieve invites (`runLottery()`). | `AdminViewModel` |
+| Invite one new random waitlisted entrant when an invitation is declined (`drawReplacement()`). | `NotificationRepository` |
+| Update the status when a user accepts an invitation (`acceptInvitation()`). | `EventDetailViewModel` |
+| Update the status when a user declines an invitation (`declineInvitation()`).  | `EventDetailFragment` |
 | Remove an entrant that did not sign up for the event (`cancelEntrant()`). | |
 | Provide a list of all users currently waitlisted (`getWaitlist()`). | |
 | Retrive the registration history of a user (`getHistoryForUser()`).  | |
