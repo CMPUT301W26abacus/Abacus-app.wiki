@@ -167,6 +167,7 @@
 **Owner:** Farhan
 
 **Description:** Coordinates notification logic and recipient segmentation.
+| Responsibilities | Collaborators |
 | :--- | :--- |
 | Send notifications to chosen entrants. | `RegistrationRepository` |
 | Send notifications to waiting list entrants. | |
