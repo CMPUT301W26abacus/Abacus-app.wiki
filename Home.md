@@ -84,4 +84,5 @@ Work Balance Guidelines:
 * (Resolved: Yes its ok)Summayah: Do we have to add screenshots of each user story underneath the table too or just having them linked is enough (we can add a note that's like "click the user story code to see the acceptance criteria etc in detail")? 
 * Erika: With the way we decided to divide our tasks, is it likely best to make each person responsible for their own UI mockups and Storyboard Sequences, Product Backlog, and Object Oriented Analysis?
 
+##Ai tools such as Figma Ai where used to generate the screens 
 
