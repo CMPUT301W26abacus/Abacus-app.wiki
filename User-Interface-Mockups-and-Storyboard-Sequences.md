@@ -1,3 +1,7 @@
+## References and Tools used
+Assistance from Figma AI was used to create the UI mockups
+Assistance from Gemini was used to create the UI mockups
+
 ## Organizer Tools (Himesh)
 **User Stories Covered:** US 02.01.04, US 02.02.01, US 02.02.02, US 02.02.03, US 02.03.01, US 02.04.01, US 02.04.02, US 02.06.01, US 02.06.02, US 02.06.03, US 02.06.04, US 02.06.05
 
