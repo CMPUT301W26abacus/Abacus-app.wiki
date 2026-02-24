@@ -475,9 +475,9 @@ Ref: US 01.07.01, US 01.02.01–04
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Provides UI for an entrant to join a waitlist. | WaitlistViewModel |
-| Provides UI for an entrant to join a waitlist. | |
-| Prompts users to sign in before joining a waitlist. | |
+| Provides UI for an entrant to join a waitlist. | `WaitlistViewModel` |
+| Provides UI for an entrant to join a waitlist. | `EventDetailFragment` |
+| Prompts users to sign in before joining a waitlist. | `ManageEventFragment` |
 | Alerts a user if they are already on the waitlist. | |
 
 ### 36. WaitlistViewModel
@@ -487,6 +487,6 @@ Ref: US 01.07.01, US 01.02.01–04
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Store the list of entrants on the waitlist of an event. | WaitlistFragment |
-| Prevent additional entrants from joining if the waitlist is full. | |
+| Store the list of entrants on the waitlist of an event. | `WaitlistFragment` |
+| Prevent additional entrants from joining if the waitlist is full. | `RegistrationRepository` |
 | Prevent an entrant from joining the waitlist more than once. | |
