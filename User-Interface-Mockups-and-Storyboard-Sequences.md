@@ -52,7 +52,7 @@
 
 ### 3. **Profile (Returning User / Edit Mode)**: US 01.02.02
 ### 4. **Delete Confirmation Dialogue**: US 01.02.04
-<img width="1178" height="683" alt="Screenshot 2026-02-24 at 13 53 24" src="https://github.com/user-attachments/assets/bbe81081-b83c-4ae9-a22f-4006b2d1d814" />
+<img width="847" height="497" alt="Screenshot 2026-02-24 at 13 53 24" src="https://github.com/user-attachments/assets/bbe81081-b83c-4ae9-a22f-4006b2d1d814" />
 
 ### 5. **Registration History**: US 01.02.03
-<img width="920" height="680" alt="Screenshot 2026-02-24 at 13 54 57" src="https://github.com/user-attachments/assets/9639dd7d-9c70-4844-a285-07287fd987f0" />
+<img width="650" height="497" alt="Screenshot 2026-02-24 at 13 54 57" src="https://github.com/user-attachments/assets/9639dd7d-9c70-4844-a285-07287fd987f0" />
