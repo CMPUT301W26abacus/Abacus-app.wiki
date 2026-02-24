@@ -47,8 +47,9 @@
 ## Profile & Registration Workflows (Dyna)
 
 ### 1. **Splash Screen**: US 01.07.01
-### 2. **Profile Setup (New User)**: US 01.02.01
-<img width="847" height="497" alt="Screenshot 2026-02-24 at 13 51 29" src="https://github.com/user-attachments/assets/e65263e6-e6ca-408a-8f4d-3700b753443b" />
+### 2. **Profile Setup (New User)**: US 01.02.01 - QR Button top right (US 01.06.01) OnClick response at bottom of page (Erikas Section).
+<img width="1042" height="609" alt="Group 1" src="https://github.com/user-attachments/assets/64ff54bf-4780-4678-ba1f-4057d268f539" />
+
 
 ### 3. **Profile (Returning User / Edit Mode)**: US 01.02.02
 ### 4. **Delete Confirmation Dialogue**: US 01.02.04
