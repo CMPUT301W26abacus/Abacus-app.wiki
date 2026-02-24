@@ -1,4 +1,3 @@
-Add your CRC cards here
 
 ### 1. EventRepository
 **Owner:** Himesh
