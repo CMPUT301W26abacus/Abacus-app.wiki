@@ -12,6 +12,7 @@
 **User Stories Covered:** US 01.04.01, US 01.04.02, US 01.04.03, US 02.05.01, US 02.07.01, US 02.07.02, US 02.07.03, US 03.08.01
 
 ### 1.  Lottery Result Notification
-<img width="439" height="604" alt="flow 1" src="https://github.com/user-attachments/assets/792aca70-14e9-4e4c-8a62-ec59886b05b9" />
+<img width="442" height="614" alt="flow1" src="https://github.com/user-attachments/assets/22df6545-69f5-4533-ab8c-1a505bb7e7e8" />
+
 
 
