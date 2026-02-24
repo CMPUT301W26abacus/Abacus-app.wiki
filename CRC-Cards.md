@@ -144,6 +144,14 @@ Add your CRC cards here
 
 **Description:** Represents a notification data object containing message details, recipient information, event reference, timestamp, and read status.
 
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Store notification ID, recipient ID, and event ID. | |
+| Store message content and notification type. | |
+| Store timestamp and read/unread status. | |
+| Provide structured notification data to other layers. | `NotificationRepository` |
+| Represent a single notification entity in the system. | |
+
 ### 13. NotificationRemoteDataSource
 **Owner:** Farhan
 
