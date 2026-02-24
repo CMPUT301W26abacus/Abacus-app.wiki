@@ -143,3 +143,34 @@ Add your CRC cards here
 **Owner:** Farhan
 
 **Description:** Represents a notification data object containing message details, recipient information, event reference, timestamp, and read status.
+
+### 13. NotificationRemoteDataSource
+**Owner:** Farhan
+
+**Description:** Handles all Firestore operations related to storing and retrieving notification data.
+
+### 14. NotificationRepository
+**Owner:** Farhan
+
+**Description:** Coordinates notification business logic and manages communication between the ViewModel and remote data source.
+
+### 15. NotificationViewModel
+**Owner:** Farhan
+
+**Description:** Handles notification data for the UI and communicates with the repository to fetch and send notifications.
+
+### 16. NotificationListFragment
+**Owner:** Farhan
+
+**Description:** Displays the list of notifications and handles user interactions within the notification screen.
+
+### 17. OrganizerNotifyFragment
+**Owner:** Farhan
+
+**Description:** Provides the UI for organizers to compose and send notifications to specific groups of entrants.
+
+### 18. AbacusMessagingService
+**Owner:** Farhan
+
+**Description:** Receives Firebase Cloud Messaging push notifications and displays them at the system level.
+
