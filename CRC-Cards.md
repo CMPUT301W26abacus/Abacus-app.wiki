@@ -293,3 +293,141 @@
 | Execute image deletion on admin confirmation (US 03.03.01). | |
 | Expose filtered lists (events, profiles, images) as LiveData to the UI. | |
 
+
+### 23. SplashActivity
+**Owner:** Dyna
+
+****Description:**** Entry point of the app. Silently initializes device identity and routes the user to the correct screen based on their profile status.
+
+Responsibilities | Collaborators
+-- | --
+Trigger user initialization on app start. | UserRepository
+Check if a profile exists in Firestore after identity is loaded. | MainActivity
+Route to profile setup screen if new user. |  
+Route to home screen if returning user. |  
+
+
+****Ref:**** US 01.07.01</p>
+
+### 24. UserRepository
+****Owner:**** Dyna
+
+****Description****: Single source of truth for all user identity and profile data. The only class in the app that coordinates between local storage, Firebase Auth, and Firestore for user-related operations.
+
+Responsibilities | Collaborators
+-- | --
+Generate a UUID on first launch (initializeUser()). | UserLocalDataSource
+Retrieve existing UUID on subsequent launches. | UserRemoteDataSource
+Sign the device in anonymously via Firebase Auth. | FirebaseAuth
+Save profile info to Firestore (saveProfile()). |  
+Load profile info from Firestore (getProfile()). |  
+Soft delete the user profile document (deleteProfile()). |  
+Return the current user ID to any caller (getCurrentUserId()).
+
+****Ref:**** US 01.07.01, US 01.02.01–04
+
+### 25: UserLocalDataSource
+
+****Owner:**** Dyna
+
+****Description:**** The only class that directly reads and writes to DataStore. Responsible exclusively for persisting the device UUID locally on the device.
+
+
+Responsibilities | Collaborators
+-- | --
+Read the UUID from DataStore (getDeviceId()). | DataStore
+Write the UUID to DataStore (saveDeviceId()). | Android Context
+Return null if no UUID has been saved yet. |  
+
+****Ref:**** US 01.07.01
+
+### 26. UserRemoteDataSource
+
+****Owner:**** Dyna
+
+****Description:**** The only class that directly touches the Firestore users/ collection. All Firestore reads and writes for user documents go through here.
+
+Responsibilities | Collaborators
+-- | --
+Create a new user document in Firestore (createUser()). | FirebaseFirestore
+Read a user document by deviceId (getUser()). |  
+Merge updated fields into an existing user document (updateUser()). |  
+Soft delete a user document by setting deletedAt timestamp (deleteUser()). |  
+
+Ref: US 01.02.01–04
+
+### 27. ProfileViewModel
+****Owner:**** Dyna
+
+Description: Holds all business logic and state for the profile screen. Sits between ProfileFragment and UserRepository so the fragment never touches data directly.
+
+Responsibilities | Collaborators
+-- | --
+Hold form field state across screen rotations. | UserRepository
+Validate the name field — must not be empty. | LiveData
+Validate the email field — must contain @ and .. |  
+Call saveProfile() on the repository when inputs are valid. |  
+Call loadProfile() on the repository when the screen opens. |  
+Call deleteProfile() on the repository after user confirms. |  
+Expose error messages to the fragment via LiveData. |  
+Expose saving state to disable the Save button during a write. |  
+
+****Ref:**** US 01.07.01, US 01.02.01–04
+
+### 28. ProfileFragment
+Owner: Dyna
+
+Description: The profile screen UI. Displays input fields and observes LiveData from ProfileViewModel. Contains no business logic or data access of its own.
+
+Responsibilities | Collaborators
+-- | --
+Display name, email, and phone input fields. | ProfileViewModel
+Observe LiveData from ViewModel and update UI accordingly. | AlertDialog
+Call loadProfile() on screen open via onViewCreated(). |  
+Call saveProfile() when the Save button is tapped. |  
+Show a confirmation dialog when Delete Profile is tapped. |  
+Clear all fields and show empty state after deletion. |  
+
+****Ref:**** US 01.02.01–04
+
+### 28. RegistrationHistoryFragment
+Owner: Dyna
+Description: Displays a scrollable list of the current user's past event registrations and their lottery outcomes. Shows an empty state when no registrations exist.
+
+Responsibilities | Collaborators
+-- | --
+Display a RecyclerView list of past registrations. | RegistrationHistoryViewModel
+Show event title and status badge per list item. | RegistrationAdapter
+Show an empty state view if no registrations exist. |  
+Observe list LiveData from ViewModel and refresh RecyclerView. |  
+
+Ref: US 01.02.03
+
+### 29. RegistrationHistoryViewModel
+****Owner:**** Dyna
+
+****Description:**** Fetches and holds the current user's registration history from Firestore. Maps raw status strings to human-readable display labels before exposing them to the fragment.<
+
+Responsibilities | Collaborators
+-- | --
+Call getHistoryForUser() on load to fetch registrations. | RegistrationRepository
+Hold the registration list in LiveData for the fragment to observe. | LiveData
+Map status strings to display labels (waitlisted → "On Waitlist", selected → "Selected!", accepted → "Enrolled", declined → "Declined", cancelled → "Cancelled"). |  
+
+****Ref:**** US 01.02.03
+
+### 30. User (Data Model)
+Owner:  Dyna
+
+Description:Plain data class representing a user document in Firestore. No logic — only holds fields and maps to and from Firestore documents. Required empty constructor is included for Firestore deserialization.
+Responsibilities | Collaborators
+-- | --
+Hold deviceId field. | None — plain data class
+Hold name, email, and phone fields. |  
+Hold createdAt and deletedAt timestamps. |  
+Hold notificationsEnabled boolean flag. |  
+Hold role field (entrant, organizer, admin). |  
+Provide an empty constructor for Firestore deserialization. |  
+Map to and from Firestore document format. |  
+
+Ref: US 01.07.01, US 01.02.01–04
