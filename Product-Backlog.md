@@ -34,8 +34,8 @@ This page will contain all the user stories along with their story points and ri
 | Entrant | [US 01.05.03](https://github.com/CMPUT301W26abacus/Abacus/issues/24) | As an entrant I want to be able to decline an invitation when chosen to participate in an event. | Low | 2 | Yes |
 | Entrant | [US 01.05.04](https://github.com/CMPUT301W26abacus/Abacus/issues/25) | As an entrant, I want to know how many total entrants are on the waiting list for an event. | Low | 1 | Yes |
 | Entrant | [US 01.05.05](https://github.com/CMPUT301W26abacus/Abacus/issues/26) | As an entrant, I want to be informed about the criteria or guidelines for the lottery selection process. | Low | 2 | Yes |
-| Entrant | [US 01.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/27) | As an entrant I want to view event details within the app by scanning the promotional QR code. | Medium | 3 | TBD |
-| Entrant | [US 01.06.02](https://github.com/CMPUT301W26abacus/Abacus/issues/28) | As an entrant I want to be able to be sign up for an event by from the event details. | TBD | TBD | TBD |
+| Entrant | [US 01.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/27) | As an entrant I want to view event details within the app by scanning the promotional QR code. | Medium | 3 | Yes |
+| Entrant | [US 01.06.02](https://github.com/CMPUT301W26abacus/Abacus/issues/28) | As an entrant I want to be able to be sign up for an event by from the event details. | Low | 2 | Yes |
 | Entrant | [US 01.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/29) | As an entrant, I want to be identified by my device, so that I don't have to use a username and password. | Medium | 5 | Yes |
 | Organizer | [US 02.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/30) | As an organizer I want to create a new event and generate a unique promotional QR code that links to the event description and event poster in the app. | Medium | 3 | TBD |
 | Organizer | [US 02.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/31) | As an organizer, I want to set a registration period. | Low | 2 | Yes |
@@ -56,12 +56,12 @@ This page will contain all the user stories along with their story points and ri
 | Organizer | [US 02.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/46) | As an organizer I want to send notifications to all entrants on the waiting list | Low | 2 | No |
 | Organizer | [US 02.07.02](https://github.com/CMPUT301W26abacus/Abacus/issues/47) | As an organizer I want to send notifications to all selected entrants | Low | 2 | No |
 | Organizer | [US 02.07.03](https://github.com/CMPUT301W26abacus/Abacus/issues/58) | As an organizer I want to send a notification to all cancelled entrants | Low | 2 | No |
-| Admin | [US 03.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/48) | As an administrator, I want to be able to remove events. | low | 1 | TBD |
-| Admin | [US 03.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/49) | As an administrator, I want to be able to remove profiles. | low | 1 | TBD |
-| Admin | [US 03.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove images. | low | 1 | TBD |
-| Admin | [US 03.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/52) | As an administrator, I want to be able to browse events. | low | 1 | TBD |
-| Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | medium | 5 | TBD |
-| Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | medium | 5 | TBD |
-| Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/57) | As an administrator I want to remove organizers that violate app policy. | low | 1 | TBD |
+| Admin | [US 03.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/48) | As an administrator, I want to be able to remove events. | low | 1 | Yes |
+| Admin | [US 03.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/49) | As an administrator, I want to be able to remove profiles. | low | 1 | No |
+| Admin | [US 03.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/50) | As an administrator, I want to be able to remove images. | low | 1 | No |
+| Admin | [US 03.04.01](https://github.com/CMPUT301W26abacus/Abacus/issues/52) | As an administrator, I want to be able to browse events. | low | 1 | Yes |
+| Admin | [US 03.05.01](https://github.com/CMPUT301W26abacus/Abacus/issues/53) | As an administrator, I want to be able to browse profiles. | medium | 5 | No |
+| Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | medium | 5 | No |
+| Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/57) | As an administrator I want to remove organizers that violate app policy. | low | 1 | No |
 | Admin | [US 03.08.01](https://github.com/CMPUT301W26abacus/Abacus/issues/55) | As an administrator, I want to review logs of all notifications sent to entrants by organizers. | High | 8 | No |
 
