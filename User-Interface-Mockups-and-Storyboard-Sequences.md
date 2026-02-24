@@ -75,3 +75,5 @@
 <img width="426" height="766" alt="Screenshot 2026-02-24 183557" src="https://github.com/user-attachments/assets/bf89048f-e2db-47c7-8e88-1a0daec8b96d" />
 
 ## Lottery / Pooling System (Core Logic) & Waitlist - Kaylee
+
+<img width="1357" height="767" alt="image" src="https://github.com/user-attachments/assets/e2bab9ca-5c82-4910-a0d0-10a79645bae0" />
