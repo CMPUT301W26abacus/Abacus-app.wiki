@@ -437,3 +437,56 @@ Provide an empty constructor for Firestore deserialization. |  
 Map to and from Firestore document format. |  
 
 Ref: US 01.07.01, US 01.02.01–04
+
+
+### 33. RegistrationRepository
+**Owner:** Kaylee
+
+**Description:** Manages the registration and waitlist status of entrants for an event.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Add an entrant to the waitlist of the event (`joinWaitlist()`). | `RegistrationRemoteDataSource` |
+| Remove an entrant from the waitlist of the event (`leaveWaitlist()`). | |
+| Run the random selection algorithm to choose which waitlisted users recieve invites (`runLottery()`). | |
+| Invite one new random waitlisted entrant when an invitation is declined (`drawReplacement()`). | |
+| Update the status when a user accepts an invitation (`acceptInvitation()`). | |
+| Update the status when a user declines an invitation (`declineInvitation()`).  | |
+| Remove an entrant that did not sign up for the event (`cancelEntrant()`). | |
+| Provide a list of all users currently waitlisted (`getWaitlist()`). | |
+| Retrive the registration history of a user (`getHistoryForUser()`).  | |
+
+### 34. RegistrationRemoteDataSource
+**Owner:** Kaylee
+
+**Description:** Handles fetching and updating of registration data from the Firestore database.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Fetch Registration data from remote database. | `RegistrationRepository` |
+| Update Registration data in remote database. | |
+| Create Registration records in remote database. | |
+| Provide Registration data to collaborating classes. | |
+
+### 35. WaitlistFragment
+**Owner:** Kaylee
+
+**Description:** Provides the user interface with functionality of joining/leaving a waitlist.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Provides UI for an entrant to join a waitlist. | WaitlistViewModel |
+| Provides UI for an entrant to join a waitlist. | |
+| Prompts users to sign in before joining a waitlist. | |
+| Alerts a user if they are already on the waitlist. | |
+
+### 36. WaitlistViewModel
+**Owner:** Kaylee
+
+**Description:** Holds the data pertaining to the waitlist of an event, specifically the entrants on the waitlist.
+
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Store the list of entrants on the waitlist of an event. | WaitlistFragment |
+| Prevent additional entrants from joining if the waitlist is full. | |
+| Prevent an entrant from joining the waitlist more than once. | |
