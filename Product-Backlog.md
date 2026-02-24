@@ -34,9 +34,9 @@ This page will contain all the user stories along with their story points and ri
 | Entrant | [US 01.05.03](https://github.com/CMPUT301W26abacus/Abacus/issues/24) | As an entrant I want to be able to decline an invitation when chosen to participate in an event. | Low | 2 | Yes |
 | Entrant | [US 01.05.04](https://github.com/CMPUT301W26abacus/Abacus/issues/25) | As an entrant, I want to know how many total entrants are on the waiting list for an event. | Low | 1 | Yes |
 | Entrant | [US 01.05.05](https://github.com/CMPUT301W26abacus/Abacus/issues/26) | As an entrant, I want to be informed about the criteria or guidelines for the lottery selection process. | Low | 2 | Yes |
-| Entrant | [US 01.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/27) | As an entrant I want to view event details within the app by scanning the promotional QR code. | TBD | TBD | TBD |
+| Entrant | [US 01.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/27) | As an entrant I want to view event details within the app by scanning the promotional QR code. | Medium | 3 | TBD |
 | Entrant | [US 01.06.02](https://github.com/CMPUT301W26abacus/Abacus/issues/28) | As an entrant I want to be able to be sign up for an event by from the event details. | TBD | TBD | TBD |
-| Entrant | [US 01.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/29) | As an entrant, I want to be identified by my device, so that I don't have to use a username and password. | TBD | TBD | TBD |
+| Entrant | [US 01.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/29) | As an entrant, I want to be identified by my device, so that I don't have to use a username and password. | Low | 2 | TBD |
 | Organizer | [US 02.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/30) | As an organizer I want to create a new event and generate a unique promotional QR code that links to the event description and event poster in the app. | TBD | TBD | TBD |
 | Organizer | [US 02.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/31) | As an organizer, I want to set a registration period. | Low | 2 | Yes |
 | Organizer | [US 02.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/32) | As an organizer I want to view the list of entrants who joined my event waiting list | Low | 3 | Yes |
