@@ -71,7 +71,6 @@
 <img width="1104" height="839" alt="Screenshot 2026-02-24 182859" src="https://github.com/user-attachments/assets/8aa6a72c-da9e-4a01-83c9-94cf81b8ac79" />
 
 ## **QR Scan and Display**: US 01.06.01, US 02.01.01
-Button on Home Page (Dyna's)
 <img width="511" height="752" alt="Screenshot 2026-02-24 183534" src="https://github.com/user-attachments/assets/0ddd76af-bd6d-4158-8a84-30d3350fe7eb" />
 <img width="426" height="766" alt="Screenshot 2026-02-24 183557" src="https://github.com/user-attachments/assets/bf89048f-e2db-47c7-8e88-1a0daec8b96d" />
 
