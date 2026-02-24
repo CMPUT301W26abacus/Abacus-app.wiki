@@ -43,4 +43,4 @@
 
 ### 5.  Leave the Waiting List (User Story: US 01.01.02
 <img width="942" height="744" alt="LeaveWaitlist drawio" src="https://github.com/user-attachments/assets/5936a6aa-2777-4c37-adb4-2f226e035718" />
-)
+
