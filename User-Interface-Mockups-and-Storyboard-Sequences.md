@@ -56,3 +56,12 @@
 
 ### 5. **Registration History**: US 01.02.03
 <img width="650" height="497" alt="Screenshot 2026-02-24 at 13 54 57" src="https://github.com/user-attachments/assets/9639dd7d-9c70-4844-a285-07287fd987f0" />
+
+## Administration Tools (Erika)
+
+<img width="1143" height="851" alt="Screenshot 2026-02-24 182839" src="https://github.com/user-attachments/assets/4807997e-ce7e-42d6-bcec-8665f7ba23e6" />
+
+<img width="1099" height="841" alt="Screenshot 2026-02-24 182848" src="https://github.com/user-attachments/assets/36d37da1-fb4b-4715-b527-72b52c622103" />
+
+<img width="1104" height="839" alt="Screenshot 2026-02-24 182859" src="https://github.com/user-attachments/assets/8aa6a72c-da9e-4a01-83c9-94cf81b8ac79" />
+
