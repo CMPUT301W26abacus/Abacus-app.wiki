@@ -15,7 +15,7 @@
 <img width="442" height="614" alt="flow1" src="https://github.com/user-attachments/assets/22df6545-69f5-4533-ab8c-1a505bb7e7e8" />
 
 ### 2.  Organizer Broadcast Notification (User Stories: 02.07.01, 02.07.02, 02.07.03)
-<img width="857" height="775" alt="flow2" src="https://github.com/user-attachments/assets/887913f2-2b3d-4858-892e-ee1b3a22b3ca" />
+<img width="981" height="789" alt="flow2" src="https://github.com/user-attachments/assets/b2e80b9b-3b4e-487e-b5d0-87ea49b5125b" />
 
 ### 3.  Entrant Notification Preferences (User Story: 01.04.03)
 <img width="970" height="538" alt="flow3" src="https://github.com/user-attachments/assets/c1087d7e-3f25-4bac-af00-87333619272e" />
