@@ -307,8 +307,8 @@
 
 Responsibilities | Collaborators
 -- | --
-Trigger user initialization on app start. | UserRepository
-Check if a profile exists in Firestore after identity is loaded. | MainActivity
+Trigger user initialization on app start. | `UserRepository`
+Check if a profile exists in Firestore after identity is loaded. | `MainActivity`
 Route to profile setup screen if new user. |  
 Route to home screen if returning user. |  
 
@@ -322,13 +322,13 @@ Route to home screen if returning user. |  
 
 Responsibilities | Collaborators
 -- | --
-Generate a UUID on first launch (initializeUser()). | UserLocalDataSource
-Retrieve existing UUID on subsequent launches. | UserRemoteDataSource
-Sign the device in anonymously via Firebase Auth. | FirebaseAuth
-Save profile info to Firestore (saveProfile()). |  
-Load profile info from Firestore (getProfile()). |  
-Soft delete the user profile document (deleteProfile()). |  
-Return the current user ID to any caller (getCurrentUserId()).
+Generate a UUID on first launch (`initializeUser()`). | `UserLocalDataSource`
+Retrieve existing UUID on subsequent launches. | `UserRemoteDataSource`
+Sign the device in anonymously via Firebase Auth. | 
+Save profile info to Firestore (`saveProfile()`). |  
+Load profile info from Firestore (`getProfile()`). |  
+Soft delete the user profile document (`deleteProfile()`). |  
+Return the current user ID to any caller (`getCurrentUserId()`).
 
 ****Ref:**** US 01.07.01, US 01.02.01–04
 
@@ -341,8 +341,8 @@ Return the current user ID to any caller (getCurrentUserId()).
 
 Responsibilities | Collaborators
 -- | --
-Read the UUID from DataStore (getDeviceId()). | DataStore
-Write the UUID to DataStore (saveDeviceId()). | Android Context
+Read the UUID from DataStore (`getDeviceId()`). | `DataStore`
+Write the UUID to DataStore (`saveDeviceId()`). | `Android Context`
 Return null if no UUID has been saved yet. |  
 
 ****Ref:**** US 01.07.01
@@ -355,10 +355,10 @@ Return null if no UUID has been saved yet. |  
 
 Responsibilities | Collaborators
 -- | --
-Create a new user document in Firestore (createUser()). | FirebaseFirestore
-Read a user document by deviceId (getUser()). |  
-Merge updated fields into an existing user document (updateUser()). |  
-Soft delete a user document by setting deletedAt timestamp (deleteUser()). |  
+Create a new user document in Firestore (`createUser()`). | 
+Read a user document by deviceId (`getUser()`). |  
+Merge updated fields into an existing user document (`updateUser()`). |  
+Soft delete a user document by setting deletedAt timestamp (`deleteUser()`). |  
 
 Ref: US 01.02.01–04
 
@@ -369,28 +369,28 @@ Description: Holds all business logic and state for the profile screen. Sits bet
 
 Responsibilities | Collaborators
 -- | --
-Hold form field state across screen rotations. | UserRepository
-Validate the name field — must not be empty. | LiveData
+Hold form field state across screen rotations. | `UserRepository`
+Validate the name field — must not be empty. | `LiveData`
 Validate the email field — must contain @ and .. |  
-Call saveProfile() on the repository when inputs are valid. |  
-Call loadProfile() on the repository when the screen opens. |  
-Call deleteProfile() on the repository after user confirms. |  
+Call `saveProfile()` on the repository when inputs are valid. |  
+Call `loadProfile()` on the repository when the screen opens. |  
+Call `deleteProfile()` on the repository after user confirms. |  
 Expose error messages to the fragment via LiveData. |  
 Expose saving state to disable the Save button during a write. |  
 
-****Ref:**** US 01.07.01, US 01.02.01–04
+****Ref:**** US 01.02.01–04
 
 ### 29. ProfileFragment
 Owner: Dyna
 
-Description: The profile screen UI. Displays input fields and observes LiveData from ProfileViewModel. Contains no business logic or data access of its own.
+Description: The profile screen UI. Displays input fields and observes `LiveData` from `ProfileViewModel`. Contains no business logic or data access of its own.
 
 Responsibilities | Collaborators
 -- | --
-Display name, email, and phone input fields. | ProfileViewModel
-Observe LiveData from ViewModel and update UI accordingly. | AlertDialog
-Call loadProfile() on screen open via onViewCreated(). |  
-Call saveProfile() when the Save button is tapped. |  
+Display name, email, and phone input fields. | `ProfileViewModel`
+Observe LiveData from ViewModel and update UI accordingly. | `AlertDialog`
+Call `loadProfile()` on screen open via `onViewCreated()`. |  
+Call `saveProfile()` when the Save button is tapped. |  
 Show a confirmation dialog when Delete Profile is tapped. |  
 Clear all fields and show empty state after deletion. |  
 
@@ -402,8 +402,8 @@ Description: Displays a scrollable list of the current user's past event registr
 
 Responsibilities | Collaborators
 -- | --
-Display a RecyclerView list of past registrations. | RegistrationHistoryViewModel
-Show event title and status badge per list item. | RegistrationAdapter
+Display a RecyclerView list of past registrations. | `RegistrationHistoryViewModel`
+Show event title and status badge per list item. | `RegistrationAdapter`
 Show an empty state view if no registrations exist. |  
 Observe list LiveData from ViewModel and refresh RecyclerView. |  
 
@@ -416,8 +416,8 @@ Ref: US 01.02.03
 
 Responsibilities | Collaborators
 -- | --
-Call getHistoryForUser() on load to fetch registrations. | RegistrationRepository
-Hold the registration list in LiveData for the fragment to observe. | LiveData
+Call getHistoryForUser() on load to fetch registrations. | `RegistrationRepository`
+Hold the registration list in LiveData for the fragment to observe. | `LiveData`
 Map status strings to display labels (waitlisted → "On Waitlist", selected → "Selected!", accepted → "Enrolled", declined → "Declined", cancelled → "Cancelled"). |  
 
 ****Ref:**** US 01.02.03
