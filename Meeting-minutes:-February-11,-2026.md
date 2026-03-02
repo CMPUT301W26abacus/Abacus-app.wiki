@@ -1,4 +1,4 @@
-## # Meeting Minutes 1 - February 11, 2026
+## Meeting Minutes 1 - February 11, 2026
 
 _Source notes_: https://docs.google.com/document/d/1WGjsZe2KguVAGqHlJ7faNe5xyxT59uwjAwOSfvqiPp4/edit?usp=sharing_
 
