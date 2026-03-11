@@ -1,6 +1,7 @@
 # Firestore Architecture
 
-**Schema**
+### Schema
+
 The following is our current organization of data in our Firestore database, including all collections, documents, and fields.
 ```
 > users (collection)
