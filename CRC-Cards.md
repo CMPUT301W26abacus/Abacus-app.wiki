@@ -486,6 +486,6 @@ Ref: US 01.07.01, US 01.02.01–04
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Store the list of entrants on the waitlist of an event. | `WaitlistFragment` |
+| Store the entry of a single user on the waitlist of an event. | `WaitlistFragment` |
 | Store the random lottery number of an entrant that determines their result in the lottery. | `RegistrationRepository` |
 | Store the current status of a waitlist entrant. | |
