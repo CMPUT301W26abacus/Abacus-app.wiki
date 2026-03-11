@@ -442,7 +442,7 @@ Ref: US 01.07.01, US 01.02.01–04
 ### 33. RegistrationRepository
 **Owner:** Kaylee
 
-**Description:** Manages the registration and waitlist status of entrants for an event.
+**Description:** Manages the registration and waitlist status of entrants for all events.
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
@@ -479,13 +479,13 @@ Ref: US 01.07.01, US 01.02.01–04
 | Allows and organizer to cancel a entrant who did not sign up. | `EventDetailFragment` |
 | Allows an organizer to view who is invited to sign up. | `ManageEventFragment` |
 
-### 36. WaitlistViewModel
+### 36. WaitlistEntry (Model)
 **Owner:** Kaylee
 
-**Description:** Holds the data pertaining to the waitlist of an event, specifically the entrants on the waitlist.
+**Description:** Holds the data pertaining to the entries on the waitlist of an event.
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | Store the list of entrants on the waitlist of an event. | `WaitlistFragment` |
-| Prevent additional entrants from joining if the waitlist is full. | `RegistrationRepository` |
-| Prevent an entrant from joining the waitlist more than once. | |
+| Store the random lottery number of an entrant that determines their result in the lottery. | `RegistrationRepository` |
+| Store the current status of a waitlist entrant. | |
