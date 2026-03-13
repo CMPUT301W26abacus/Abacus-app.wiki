@@ -156,12 +156,12 @@
 
 **Description:** Handles remote storage and retrieval of notifications.
 
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Save notification records to the notifications collection. | `FirebaseFirestore` |
-| Retrieve notifications for a specific user. | |
-| Retrieve notification logs for admin. | |
-| Return remote data results to the repository. | `NotificationRepository` |
+Responsibilities | Collaborators
+-- | --
+Save notification records to the notifications collection. | FirebaseFirestore
+Retrieve notifications for a specific user. | FirebaseFirestore
+Retrieve notification logs for admin. | FirebaseFirestore
+Return remote data results to the repository. | NotificationRepository
 
 ### 14. NotificationRepository
 **Owner:** Farhan
@@ -358,10 +358,10 @@ Return null if no UUID has been saved yet. |  
 
 Responsibilities | Collaborators
 -- | --
-Create a new user document in Firestore (`createUser()`). | 
-Read a user document by deviceId (`getUser()`). |  
-Merge updated fields into an existing user document (`updateUser()`). |  
-Soft delete a user document by setting deletedAt timestamp (`deleteUser()`). |  
+Create a new user document in Firestore (createUser()). | FirebaseFirestore
+Read a user document by deviceId (getUser()). | FirebaseFirestore
+Merge updated fields into an existing user document (updateUser()). | FirebaseFirestore
+Soft delete a user document by setting deletedAt timestamp (deleteUser()). | FirebaseFirestore 
 
 Ref: US 01.02.01–04
 
