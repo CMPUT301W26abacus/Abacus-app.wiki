@@ -110,7 +110,7 @@
 | Handle filtering for event display. | `EventRemoteDataSource` |
 | Maintain UI-related data across configuration changes. | |
 
-### 10. EventDetailFragment
+### 10. EventDetailsFragment
 **Owner:** Summayah
 
 **Description:** Displays detailed information about a selected event and allows users to manage their waitlist status.
