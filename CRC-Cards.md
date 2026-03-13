@@ -158,7 +158,7 @@
 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Save notification records to the notifications collection. | |
+| Save notification records to the notifications collection. | `FirebaseFirestore` |
 | Retrieve notifications for a specific user. | |
 | Retrieve notification logs for admin. | |
 | Return remote data results to the repository. | `NotificationRepository` |
@@ -320,15 +320,18 @@ Route to home screen if returning user. |  
 
 ****Description****: Single source of truth for all user identity and profile data. The only class in the app that coordinates between local storage, Firebase Auth, and Firestore for user-related operations.
 
+
 Responsibilities | Collaborators
 -- | --
-Generate a UUID on first launch (`initializeUser()`). | `UserLocalDataSource`
-Retrieve existing UUID on subsequent launches. | `UserRemoteDataSource`
-Sign the device in anonymously via Firebase Auth. | 
-Save profile info to Firestore (`saveProfile()`). |  
-Load profile info from Firestore (`getProfile()`). |  
-Soft delete the user profile document (`deleteProfile()`). |  
-Return the current user ID to any caller (`getCurrentUserId()`).
+Generate a UUID on first launch (initializeUser()). | UserLocalDataSource
+Retrieve existing UUID on subsequent launches. | UserRemoteDataSource
+Sign the device in anonymously via Firebase Auth. | FirebaseAuth
+Save profile info to Firestore (saveProfile()). | FirebaseFirestore
+Load profile info from Firestore (getProfile()). | FirebaseFirestore
+Soft delete the user profile document (deleteProfile()). | FirebaseFirestore
+Return the current user ID to any caller (getCurrentUserId()). | FirebaseAuth
+
+
 
 ****Ref:**** US 01.07.01, US 01.02.01–04
 
