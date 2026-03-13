@@ -1,537 +1,545 @@
-
 ### 1. EventRepository
 **Owner:** Himesh
-
 **Description:** Centralized data access layer for event data.
-
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | Create new event records in the database (`createEvent()`). | `EventRemoteDataSource` |
-| Fetch lists of events (`getEvents()`). | `Event` (Model) |
-| Retrieve specific event details by ID (`getEventById()`). | |
+| Fetch all events (`getEvents()`). | `Event` (Model) |
+| Fetch events filtered by organizer ID (`getEventsByOrganizer()`). | |
+| Retrieve a specific event by ID asynchronously (`getEventByIdAsync()`). | |
 | Update existing event details (`updateEvent()`). | |
 | Delete events from the database (`deleteEvent()`). | |
-
+ 
 ### 2. EventRemoteDataSource
 **Owner:** Himesh
-
-**Description:** Handles direct network communication with Firebase Firestore for events.
-
+**Description:** Handles direct Firestore communication for the events collection.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Execute Firestore API calls to write data to the `events/` collection. | Firebase Firestore |
-| Execute Firestore API calls to fetch, update, and delete event documents. | `Event` (Model) |
-
+| Create a new event document in Firestore (`createEvent()`). | `FirebaseFirestore` |
+| Retrieve a specific event document by ID (`getEventById()`). | `Event` (Model) |
+| Fetch all event documents (`getAllEvents()`). | |
+| Fetch events filtered by organizer ID (`getEventsByOrganizer()`). | |
+| Update an existing event document (`updateEvent()`). | |
+| Delete an event document (`deleteEvent()`). | |
+ 
 ### 3. StorageRepository
 **Owner:** Himesh
-
 **Description:** Centralized data access layer for Firebase Storage media files.
-
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Upload new event poster images to storage (`uploadPoster()`). | Firebase Storage |
-| Update existing event poster images (`updatePoster()`). | `Event` (Model) |
-| Upload generated promotional QR codes (`uploadQRCode()`). | |
-| Retrieve all associated images for display (`getAllImages()`). | |
-| Delete images when events or posters are removed (`deleteImage()`). | |
-
+| Upload an event poster image from a local URI (`uploadPoster()`). | `FirebaseStorage` |
+| Upload a generated QR code bitmap (`uploadQRCode()`). | |
+| Retrieve the download URL for an event poster (`getPosterUrl()`). | |
+| Retrieve the download URL for an event QR code (`getQRCodeUrl()`). | |
+| Delete a file from Firebase Storage by path (`deleteImage()`). | |
+ 
 ### 4. CreateEventViewModel
 **Owner:** Himesh
-
-**Description:** Manages UI state and business logic for the event creation process. 
-
+**Description:** Manages UI state and business logic for the event creation process. Poster images are stored as external URLs; no Firebase Storage upload is used.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Process input to set an event's registration period (US 02.01.04). | `EventRepository` |
-| Process input to set an optional capacity limit for entrants (US 02.03.01). | `StorageRepository` |
-| Process image data to upload a new event poster (US 02.04.01). | `Event` (Model) |
-| Process image data to update an existing event poster (US 02.04.02). | |
-| Process user input to enable or disable the geolocation requirement (US 02.02.03). | |
-
-### 5. CreateEventFragment
+| Create a new event document in Firestore via the repository (`createEvent()`). | `EventRepository` |
+| Patch the poster image URL into the event document after creation. | `Event` (Model) |
+| Expose saving state to disable the Create button during a write. | `FirebaseFirestore` |
+| Expose error messages to the fragment via LiveData. | |
+| Expose event creation success trigger via LiveData. | |
+ 
+### 5. OrganizerCreateFragment
 **Owner:** Himesh
-
-**Description:** UI Controller for the event creation screen.
-
+**Description:** UI controller for the event creation screen. Replaces the planned CreateEventFragment.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Capture user input for event details, registration periods, and capacity limits. | `CreateEventViewModel` |
-| Display an image picker UI for uploading or updating posters. | |
-| Render the toggle switch for enabling/disabling the geolocation requirement. | |
-| Route user actions to the `CreateEventViewModel` for processing. | |
-
+| Capture user input for event title, description, and poster URL. | `CreateEventViewModel` |
+| Show a date/time picker for setting the registration start and end timestamps. | `UserLocalDataSource` |
+| Allow organizer to set optional waitlist and event capacity limits. | `OrganizerToolsFragment` |
+| Render a geolocation toggle switch. | |
+| Route the create action to the ViewModel for processing. | |
+| Navigate back to OrganizerToolsFragment on success or back press. | |
+ 
 ### 6. ManageEventViewModel
 **Owner:** Himesh
-
-**Description:** Manages UI state and business logic for tracking entrants and finalizing the lottery.
-
+**Description:** Manages UI state and business logic for loading waitlists and running the lottery. Acts as the bridge between the organizer UI and RegistrationRepository's runLottery() method.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Fetch the list of entrants who joined the waiting list (US 02.02.01). | `EventRepository` |
-| Aggregate geolocation data to show where entrants joined from (US 02.02.02). | `RegistrationRepository` |
-| Fetch lists of chosen entrants (US 02.06.01), cancelled entrants (US 02.06.02), and final enrolled entrants (US 02.06.03). | `Event` (Model) |
-| Execute the manual cancellation of entrants who did not sign up (US 02.06.04). | `User` (Model) |
-| Format the final list of enrolled entrants and export it to a CSV file (US 02.06.05). | |
-
-### 7. ManageEventFragment
+| Load all waitlist entries for a specific event (`loadWaitlist()`). | `RegistrationRepository` |
+| Load events created by a specific organizer (`loadOrganizerEvents()`). | `NotificationRepository` |
+| Receive the Draw Lottery action from OrganizerManageFragment and call `RegistrationRepository.runLottery()` (`drawLottery()`). | `EventRepository` |
+| Fetch event capacity from Firestore, shuffle waitlisted users, pick winners and losers, and update statuses via Firestore batch write. | `FirebaseFirestore` |
+| Send win/loss notifications to users after lottery completes via NotificationRepository. | |
+| Expose entrant list, event list, error, loading, and lottery-completed states via LiveData. | |
+ 
+### 7. OrganizerManageFragment
 **Owner:** Himesh
-**Description:** UI Controller for the active event management screen.
+**Description:** UI controller for the active event management screen. Shows the organizer's own events, then the waitlist for a selected event. This is the UI entry point for the lottery — tapping "Draw Lottery" calls ManageEventViewModel.drawLottery(), which in turn calls RegistrationRepository.runLottery().
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Display lists of waiting, chosen, cancelled, and enrolled entrants. | ManageEventViewModel |
-| Display a map UI plotting where entrants joined from. | |
-| Handle UI clicks for cancelling entrants. | |
-| Handle UI clicks to trigger the CSV export. | 
-
-### 8. EventListFragment
+| Display the organizer's event list on load. | `ManageEventViewModel` |
+| Allow the organizer to tap an event to view its waitlist. | `EventAdapter` |
+| Display the waitlist of the selected event. | `WaitlistAdapter` |
+| Trigger the lottery draw via "Draw Lottery" button → calls `ManageEventViewModel.drawLottery()`. | `UserLocalDataSource` |
+| Navigate back to OrganizerToolsFragment or to event list mode. | `MainActivity` |
+| Display loading and error states from the ViewModel. | |
+ 
+### 8. ManageEventFragment
+**Owner:** Himesh
+**Description:** UI controller for managing a single event's waitlist, launched directly with an event ID. Focused view of one event's waitlist only.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display the waitlist of a specific event passed via arguments. | `ManageEventViewModel` |
+| Trigger lottery draw via "Draw Lottery" button. | `WaitlistAdapter` |
+| Show lottery completion feedback via Toast. | |
+| Display loading and error states from the ViewModel. | |
+ 
+### 9. EventListFragment
 **Owner:** Summayah
-
-**Description:** UI controller responsible for displaying and managing the list of available events for entrants.
-
+**Description:** Event browsing is handled directly in MainActivity using a RecyclerView and EventAdapter. A separate EventListFragment class was not found in the codebase.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Show a list of available events to the user. | `EventListViewModel` |
-| Allow users to browse or filter events. | RecyclerView Adapter (`item_event.xml`) |
-| Open the Event Detail screen when an event is selected. | `NavController` |
-| Receive event data from the ViewModel. | `EventRepository` |
-| Display event data in `fragment_event_list.xml`. | |
-
-### 9. EventListViewModel
-**Owner:** Summayah
-
-**Description:** Manages and prepares event list data for the EventListFragment UI.
-
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Retrieve list of events from repository. | `EventRepository` |
-| Provide LiveData of events to UI layer. | `EventListFragment` |
-| Handle filtering for event display. | `EventRemoteDataSource` |
-| Maintain UI-related data across configuration changes. | |
-
+| Absorbed into MainActivity — see MainActivity card. | |
+ 
 ### 10. EventDetailsFragment
 **Owner:** Summayah
-
-**Description:** Displays detailed information about a selected event and allows users to manage their waitlist status.
-
+**Description:** Displays detailed information about a selected event and allows users to join or leave the waitlist.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Show detailed event information. | `EventDetailViewModel` |
-| Show registration window and availability. | |
-| Allow the user to join the waiting list. | `RegistrationRepository` |
-| Allow the user to leave the waiting list. | |
-| Receive updates from the ViewModel. | `EventRepository` |
-| Display data in `fragment_event_detail.xml`. | `NavController` |
-
+| Display event title, description, registration window, and waitlist count. | `RegistrationRepository` |
+| Allow the user to join the waiting list. | `FirebaseFirestore` |
+| Allow the user to leave the waiting list. | `GuestSignUpFragment` |
+| Support auto-join flow when launched with `ARG_AUTO_JOIN=true`. | `LotteryGuidelinesFragment` |
+| Navigate guests to GuestSignUpFragment instead of joining directly. | `EventQrFragment` |
+| Navigate to LotteryGuidelinesFragment and EventQrFragment. | `NavController` |
+| Navigate back to home screen or pop the back stack. | |
+ 
 ### 11. EventDetailViewModel
 **Owner:** Summayah
-
-**Description:** Handles event details and waitlist actions for the EventDetailFragment.
-
+**Description:** Was planned but not implemented. Event detail logic is handled directly in EventDetailsFragment using FirebaseFirestore and RegistrationRepository inline.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Get detailed event data from the repository. | `EventRepository` |
-| Manage joining the waiting list. | `RegistrationRepository` |
-| Manage leaving the waiting list. | |
-| Update the user’s waitlist status. | `EventDetailFragment` |
-| Send updated data to the UI using LiveData. | |
-| Keep event data during screen changes. | |
-
+| Not implemented as a standalone class. | |
+ 
 ### 12. Notification
 **Owner:** Farhan
-
-**Description:** Represents a notification data object containing message details, recipient information, event reference, timestamp, and read status.
-
+**Description:** Plain data class representing a notification entity.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Store notification ID, recipient ID, and event ID. | |
-| Store message content and notification type. | |
-| Store timestamp and read/unread status. | |
-| Map Firestore documents to Java objects. | |
-| Represent a single notification entity in the system. | |
-
+| Store `userId`, `eventId`, `message`, and `type` fields. | None — plain data class |
+| Store `timestamp` (set automatically on construction). | |
+| Provide an empty constructor for Firestore deserialization. | |
+ 
 ### 13. NotificationRemoteDataSource
 **Owner:** Farhan
-
-**Description:** Handles remote storage and retrieval of notifications.
-
-Responsibilities | Collaborators
--- | --
-Save notification records to the notifications collection. | FirebaseFirestore
-Retrieve notifications for a specific user. | FirebaseFirestore
-Retrieve notification logs for admin. | FirebaseFirestore
-Return remote data results to the repository. | NotificationRepository
-
+**Description:** Handles Firestore reads and writes for the notifications collection.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Save a single notification to Firestore (`saveNotification()`). | `FirebaseFirestore` |
+| Save multiple notifications efficiently using a WriteBatch (`saveNotificationsBatch()`). | `Notification` (Model) |
+| Listen for real-time notification updates for a specific user (`listenForNotifications()`). | `NotificationRepository` |
+ 
 ### 14. NotificationRepository
 **Owner:** Farhan
-
-**Description:** Coordinates notification logic and recipient segmentation.
+**Description:** Coordinates notification sending logic for lottery outcomes.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Send notifications to chosen entrants. | `RegistrationRepository` |
-| Send notifications to waiting list entrants. | |
-| Send notifications to selected entrants. | |
-| Send notifications to cancelled entrants. | |
-| Retrieve notification logs. | `NotificationRemoteDataSource` |
-| Check user notification preferences before sending. | `UserRepository` |
-| Provide notification data to the ViewModel. | `NotificationViewModel` |
-
+| Send "selected" notifications to winning entrants (`notifySelected()`). | `NotificationRemoteDataSource` |
+| Send "not selected" notifications to losing entrants (`notifyNotSelected()`). | `Notification` (Model) |
+| Forward real-time notification listener calls to the data source (`listenForNotifications()`). | |
+ 
 ### 15. NotificationViewModel
 **Owner:** Farhan
-
-**Description:** Handles notification data for the UI and communicates with the repository to fetch and send notifications.
-
+**Description:** Was planned but not implemented as a standalone class. Notification data is accessed directly via NotificationRepository in fragments.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Retrieve notifications from the repository. | `NotificationRepository` |
-| Trigger notification sending actions. | |
-| Expose notification list data to the UI. | `NotificationListFragment` |
-| Handle notification preference updates. | `UserRepository` |
-| Maintain UI state for organizer broadcast screen. | `OrganizerNotifyFragment` |
-
-### 16. NotificationListFragment
+| Not implemented as a standalone class. | |
+ 
+### 16. NotificationFragment
 **Owner:** Farhan
-
-**Description:** Displays the list of notifications and handles user interactions within the notification screen.
-
+**Description:** Displays a real-time list of notifications for the current user.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Display the list of notifications. | `NotificationViewModel` |
-| Observe notification data changes. | |
-| Handle user interaction when tapping a notification. | |
-| Navigate to related event details. | |
-
+| Display a RecyclerView list of notifications. | `NotificationRepository` |
+| Resolve the current user's UUID via UserLocalDataSource. | `NotificationAdapter` |
+| Listen for real-time notification updates. | `UserLocalDataSource` |
+ 
 ### 17. OrganizerNotifyFragment
 **Owner:** Farhan
-
-**Description:** Provides the UI for organizers to compose and send notifications to specific groups of entrants.
-
+**Description:** Was planned but not implemented. Organizer notifications are sent automatically by ManageEventViewModel after the lottery draw.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Capture organizer input for broadcast messages. | `NotificationViewModel` |
-| Allow organizer to select target group. | |
-| Display status feedback after sending. | |
-| Trigger notification sending action. | |
-
+| Not implemented as a standalone class. | |
+ 
 ### 18. AbacusMessagingService
 **Owner:** Farhan
-
-**Description:** Receives Firebase Cloud Messaging push notifications and displays them at the system level.
-
+**Description:** Planned FCM service class. Not implemented in the codebase.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Receive push notifications. | |
-| Display win/loss alerts to the user. | |
-| Forward notification data when tapped. | `NotificationRepository` |
-
-### 19. AAdminNotifyFragment
-**Owner:** Farhan
-
-**Description:** Displays notification logs for admin review.
-
+| Not implemented. | |
+ 
+### 19. AdminLogsFragment
+**Owner:** Farhan / Erika
+**Description:** Admin-only screen with two tabs: Images and Profiles. Replaces the planned AAdminNotifyFragment.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Display notification log entries. | `NotificationViewModel` |
-| Observe filtered log data from the ViewModel. | |
-| Present audit information for review. | |
-
-
-### 20. QRScanFragment
+| Display tabbed UI with Images and Profiles tabs via ViewPager2. | `AdminViewModel` |
+| Load and display all event poster images in the Images tab. | `AdminImageAdapter` |
+| Load and display all user profiles in the Profiles tab. | `AdminProfileAdapter` |
+| Show a confirmation dialog before deleting an image or profile. | `TabLayout` |
+| Delegate delete actions to AdminViewModel on confirmation. | |
+| Show empty state when a tab has no content. | |
+ 
+### 20. MainQrScanFragment
 **Owner:** Erika
-
-**Description:** UI controller for the QR code scanning screen, accessed via a scan button on the main page.
-
+**Description:** Provides a live camera QR code scanner. Replaces the planned QRScanFragment.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Display camera viewfinder UI for scanning QR codes (US 01.06.01). | `QRScanViewModel` |
-| Trigger the QR scan library (ZXing / ML Kit) to decode a scanned code. | ZXing / ML Kit |
-| Pass scanned QR data to the ViewModel for resolution. | `NavController` |
-| Navigate to the Event Detail screen on a successful scan. | |
-| Display an error message for invalid or expired QR codes. | |
-
----
-
-### 21. QRScanViewModel
+| Display the camera viewfinder for scanning QR codes. | `MainActivity` |
+| Request camera permission at runtime. | `EventDetailsFragment` |
+| Decode scanned QR codes using ZXing DecoratedBarcodeView. | `ZXing` |
+| Extract the event ID from a successful scan result. | |
+| Navigate to EventDetailsFragment on a valid scan. | |
+| Pause and resume the scanner with the fragment lifecycle. | |
+ 
+### 21. EventQrFragment
 **Owner:** Erika
-
-**Description:** Manages business logic for resolving scanned QR codes into event destinations.
-
+**Description:** Displays the QR code for a specific event, accessible from EventDetailsFragment.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Receive raw QR code data and extract the encoded event ID or deep link. | `EventRepository` |
-| Validate that the scanned code corresponds to an existing, active event. | `QRScanFragment` |
-| Fetch event details by ID to confirm the event is accessible. | `Event` (Model) |
-| Handle invalid or expired code states and expose error to the UI. | |
-| Expose the resolved event ID to the Fragment for navigation. | |
-
----
-
+| Accept event ID and event name as fragment arguments. | `QRCodeGenerator` |
+| Generate a QR code bitmap from the event ID using QRCodeGenerator. | `NavController` |
+| Display the event name, event ID, and QR code image. | |
+| Navigate back to the previous screen. | |
+ 
 ### 22. AdminBrowseFragment
 **Owner:** Erika
-
-**Description:** UI controller for the admin browsing screen, allowing administrators to view and manage events, profiles, and images.
-
+**Description:** Planned class replaced by AdminLogsFragment in the final implementation.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Display a list of all events with title, date/time, location, and optional poster (US 03.04.01). | `AdminViewModel` |
-| Display a list of all user profiles including name, email, and event history (US 03.05.01). | `NavController` |
-| Display a list of all uploaded images with event name, organizer, and date posted (US 03.06.01). | RecyclerView Adapter |
-| Provide a filter UI to switch between viewing organizers and participants (US 03.05.01). | |
-| Show a confirmation dialog fragment before executing remove actions on events (US 03.01.01), profiles (US 03.02.01, 03.07.01), and images (US 03.03.01). | |
-| Delegate remove actions to the ViewModel upon confirmation. | |
-| Navigate to Event Detail screen when an admin taps an event (US 03.04.01). | |
-
----
-
+| Replaced by AdminLogsFragment. | |
+ 
 ### 23. AdminViewModel
 **Owner:** Erika
-
-**Description:** Manages data fetching and admin action logic for the AdminBrowseFragment.
-
+**Description:** ViewModel for admin moderation of images and profiles.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Fetch all events for admin browsing (US 03.04.01). | `EventRepository` |
-| Fetch all user profiles for admin browsing (US 03.05.01). | `UserRepository` |
-| Fetch all uploaded images for admin moderation (US 03.06.01). | `StorageRepository` |
-| Execute event deletion on admin confirmation (US 03.01.01). | `RegistrationRepository` |
-| Execute profile deletion for entrants and organizers on admin confirmation (US 03.02.01, 03.07.01). | `AdminBrowseFragment` |
-| Execute image deletion on admin confirmation (US 03.03.01). | |
-| Expose filtered lists (events, profiles, images) as LiveData to the UI. | |
-
-
+| Load all events with poster images for moderation (`loadImages()`). | `FirebaseFirestore` |
+| Load all user profiles for moderation (`loadProfiles()`). | `Event` (Model) |
+| Soft-delete a user profile by setting `isDeleted = true` (`deleteProfile()`). | `User` (Model) |
+| Delete a poster image URL from an event document (`deleteImage()`). | |
+| Expose images list, profiles list, and error state via LiveData. | |
+ 
 ### 24. SplashActivity
 **Owner:** Dyna
-
-****Description:**** Entry point of the app. Silently initializes device identity and routes the user to the correct screen based on their profile status.
-
-Responsibilities | Collaborators
--- | --
-Trigger user initialization on app start. | `UserRepository`
-Check if a profile exists in Firestore after identity is loaded. | `MainActivity`
-Route to profile setup screen if new user. |  
-Route to home screen if returning user. |  
-
-
-****Ref:**** US 01.07.01</p>
-
+**Description:** Entry point of the app. Shows an animated logo, checks user state, and routes accordingly.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Show an animated splash logo on launch. | `UserRepository` |
+| Check if a UUID exists on the device. | `LoginActivity` |
+| Auto-navigate returning logged-in users to MainActivity. | `MainActivity` |
+| Auto-navigate previous guest sessions to MainActivity as guest. | |
+| Show "Get Started" and "Browse as Guest" buttons for brand new devices. | |
+| Route "Get Started" to LoginActivity and "Browse as Guest" to MainActivity. | |
+ 
 ### 25. UserRepository
-****Owner:**** Dyna
-
-****Description****: Single source of truth for all user identity and profile data. The only class in the app that coordinates between local storage, Firebase Auth, and Firestore for user-related operations.
-
-
-Responsibilities | Collaborators
--- | --
-Generate a UUID on first launch (initializeUser()). | UserLocalDataSource
-Retrieve existing UUID on subsequent launches. | UserRemoteDataSource
-Sign the device in anonymously via Firebase Auth. | FirebaseAuth
-Save profile info to Firestore (saveProfile()). | FirebaseFirestore
-Load profile info from Firestore (getProfile()). | FirebaseFirestore
-Soft delete the user profile document (deleteProfile()). | FirebaseFirestore
-Return the current user ID to any caller (getCurrentUserId()). | FirebaseAuth
-
-
-
-****Ref:**** US 01.07.01, US 01.02.01–04
-
-### 26: UserLocalDataSource
-
-****Owner:**** Dyna
-
-****Description:**** The only class that directly reads and writes to DataStore. Responsible exclusively for persisting the device UUID locally on the device.
-
-
-Responsibilities | Collaborators
--- | --
-Read the UUID from DataStore (`getDeviceId()`). | `DataStore`
-Write the UUID to DataStore (`saveDeviceId()`). | `Android Context`
-Return null if no UUID has been saved yet. |  
-
-****Ref:**** US 01.07.01
-
+**Owner:** Dyna
+**Description:** Single source of truth for all user identity and profile data. Coordinates between UserLocalDataSource and UserRemoteDataSource.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Generate a UUID on first launch and persist it locally (`getOrCreateUUID()`). | `UserLocalDataSource` |
+| Initialize user identity and ensure a Firestore document exists (`initializeUserAsync()`). | `UserRemoteDataSource` |
+| Sign the device in anonymously via Firebase Auth if not already signed in. | `FirebaseAuth` |
+| Get the current user ID asynchronously (`getCurrentUserIdAsync()`). | |
+| Load user profile from Firestore (`getProfileAsync()`). | |
+| Save profile fields to Firestore using merge (`saveProfileAsync()`). | |
+| Soft-delete the user profile and hard-delete their waitlist entries (`deleteProfileAsync()`). | |
+| Delete the Firebase Auth account on profile deletion. | |
+| Clear local UUID and sign out of Firebase Auth (`clearLocalSession()`). | |
+ 
+### 26. UserLocalDataSource
+**Owner:** Dyna
+**Description:** The only class that directly reads and writes the device UUID, using SharedPreferences.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Read the UUID from SharedPreferences synchronously (`getUUIDSync()` / `getDeviceId()`). | `SharedPreferences` |
+| Write the UUID to SharedPreferences (`saveUUIDSync()` / `saveDeviceId()`). | `Android Context` |
+| Clear the stored UUID on logout (`clearDeviceId()`). | |
+| Return null if no UUID has been saved yet. | |
+ 
 ### 27. UserRemoteDataSource
-
-****Owner:**** Dyna
-
-****Description:**** The only class that directly touches the Firestore users/ collection. All Firestore reads and writes for user documents go through here.
-
-Responsibilities | Collaborators
--- | --
-Create a new user document in Firestore (createUser()). | FirebaseFirestore
-Read a user document by deviceId (getUser()). | FirebaseFirestore
-Merge updated fields into an existing user document (updateUser()). | FirebaseFirestore
-Soft delete a user document by setting deletedAt timestamp (deleteUser()). | FirebaseFirestore 
-
-Ref: US 01.02.01–04
-
+**Owner:** Dyna
+**Description:** The only class that directly touches the Firestore users/ collection.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Create a new user document in Firestore (`createUserSync()`). | `FirebaseFirestore` |
+| Read and deserialize a user document by UUID (`getUserSync()`). | `User` (Model) |
+| Merge updated fields into an existing user document (`updateUserSync()`). | |
+| Soft-delete a user document by setting `isDeleted = true` and `deletedAt` (`deleteUserSync()`). | |
+| Hard-delete all registrations documents for a user (`deleteWaitlistEntriesForUser()`). | |
+ 
 ### 28. ProfileViewModel
-****Owner:**** Dyna
-
-Description: Holds all business logic and state for the profile screen. Sits between ProfileFragment and UserRepository so the fragment never touches data directly.
-
-Responsibilities | Collaborators
--- | --
-Hold form field state across screen rotations. | `UserRepository`
-Validate the name field — must not be empty. | `LiveData`
-Validate the email field — must contain @ and .. |  
-Call `saveProfile()` on the repository when inputs are valid. |  
-Call `loadProfile()` on the repository when the screen opens. |  
-Call `deleteProfile()` on the repository after user confirms. |  
-Expose error messages to the fragment via LiveData. |  
-Expose saving state to disable the Save button during a write. |  
-
-****Ref:**** US 01.02.01–04
-
+**Owner:** Dyna
+**Description:** Holds all business logic and state for the profile screen. Sits between ProfileFragment and UserRepository.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Hold form field state (name, email, phone, role, notificationsEnabled) across rotations. | `UserRepository` |
+| Validate the name field (must not be empty). | `LiveData` |
+| Validate the email field (must contain @ and .). | |
+| Call `saveProfileAsync()` on the repository when inputs are valid. | |
+| Call `loadProfile()` on the repository when the screen opens. | |
+| Call `deleteProfileAsync()` on the repository after user confirms. | |
+| Handle logout by clearing local session and resetting state. | |
+| Expose error messages, saving state, guest state, toast messages, and deletion trigger via LiveData. | |
+ 
 ### 29. ProfileFragment
-Owner: Dyna
-
-Description: The profile screen UI. Displays input fields and observes `LiveData` from `ProfileViewModel`. Contains no business logic or data access of its own.
-
-Responsibilities | Collaborators
--- | --
-Display name, email, and phone input fields. | `ProfileViewModel`
-Observe LiveData from ViewModel and update UI accordingly. | `AlertDialog`
-Call `loadProfile()` on screen open via `onViewCreated()`. |  
-Call `saveProfile()` when the Save button is tapped. |  
-Show a confirmation dialog when Delete Profile is tapped. |  
-Clear all fields and show empty state after deletion. |  
-
-****Ref:**** US 01.02.01–04
-
+**Owner:** Dyna
+**Description:** The profile screen UI. Observes LiveData from ProfileViewModel. Contains no business logic or data access.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display name, email, and phone input fields. | `ProfileViewModel` |
+| Show a guest banner with a "Link Account" button when in guest mode. | `AlertDialog` |
+| Show full editable profile UI for logged-in users. | `LoginActivity` |
+| Observe LiveData from ViewModel and update UI accordingly. | |
+| Show a confirmation dialog when Save, Delete, or Logout is tapped. | |
+| Clear all fields and show guest state after profile deletion. | |
+| Navigate back to home screen. | |
+ 
 ### 30. RegistrationHistoryFragment
-Owner: Dyna
-Description: Displays a scrollable list of the current user's past event registrations and their lottery outcomes. Shows an empty state when no registrations exist.
-
-Responsibilities | Collaborators
--- | --
-Display a RecyclerView list of past registrations. | `RegistrationHistoryViewModel`
-Show event title and status badge per list item. | `RegistrationAdapter`
-Show an empty state view if no registrations exist. |  
-Observe list LiveData from ViewModel and refresh RecyclerView. |  
-
-Ref: US 01.02.03
-
+**Owner:** Dyna
+**Description:** Displays a scrollable list of the current user's past event registrations. Supports both authenticated users and guests.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display a RecyclerView list of past registrations with event title, status badge, and poster image. | `RegistrationHistoryViewModel` |
+| Show empty state view if no registrations exist. | `RegistrationRemoteDataSource` |
+| Support swipe-to-refresh to reload registration data. | `EventDetailsFragment` |
+| Show a progress bar while loading. | `NavController` |
+| Navigate to EventDetailsFragment when a registration item is tapped. | |
+| Support guest users by querying by stored guest email. | |
+ 
 ### 31. RegistrationHistoryViewModel
-****Owner:**** Dyna
-
-****Description:**** Fetches and holds the current user's registration history from Firestore. Maps raw status strings to human-readable display labels before exposing them to the fragment.<
-
-Responsibilities | Collaborators
--- | --
-Call getHistoryForUser() on load to fetch registrations. | `RegistrationRepository`
-Hold the registration list in LiveData for the fragment to observe. | `LiveData`
-Map status strings to display labels (waitlisted → "On Waitlist", selected → "Selected!", accepted → "Enrolled", declined → "Declined", cancelled → "Cancelled"). |  
-
-****Ref:**** US 01.02.03
-
-### 32. User (Data Model)
-Owner:  Dyna
-
-Description:Plain data class representing a user document in Firestore. No logic — only holds fields and maps to and from Firestore documents. Required empty constructor is included for Firestore deserialization.
-Responsibilities | Collaborators
--- | --
-Hold deviceId field. | None — plain data class
-Hold name, email, and phone fields. |  
-Hold createdAt and deletedAt timestamps. |  
-Hold notificationsEnabled boolean flag. |  
-Hold role field (entrant, organizer, admin). |  
-Provide an empty constructor for Firestore deserialization. |  
-Map to and from Firestore document format. |  
-
-Ref: US 01.07.01, US 01.02.01–04
-
-
+**Owner:** Dyna
+**Description:** Fetches and holds the current user's registration history. Maps raw status strings to human-readable labels.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Fetch registration history via the RegistrationRepository interface on load. | `RegistrationRepository` (interface) |
+| Skip fetch if data is already loaded; force re-fetch on refresh. | `LiveData` |
+| Map status strings to display labels (waitlisted → "On Waitlist", invited/selected → "Selected!", accepted → "Enrolled", declined → "Declined", cancelled → "Cancelled"). | |
+| Hold the registration list and loading/error state in LiveData. | |
+ 
+### 32. User
+**Owner:** Dyna
+**Description:** Plain data class representing a user document in Firestore.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Store identity fields (`uid` / `deviceId`). | None — plain data class |
+| Store profile fields (`name`, `email`, `phone`). | |
+| Store timestamps (`createdAt` as String, `lastLoginAt` as long, `deletedAt` as long). | |
+| Store status flags (`isGuest`, `isDeleted`, `notificationsEnabled`). | |
+| Store `role` (entrant / organizer / admin) and `status` (winner / loser). | |
+| Use `@PropertyName("isGuest")` to ensure correct Firestore field naming. | |
+| Provide an empty constructor for Firestore deserialization. | |
+ 
 ### 33. RegistrationRepository
 **Owner:** Kaylee
-
-**Description:** Manages the registration and waitlist status of entrants for all events.
-
-**Organizer UI → runLottery() path (clear call chain)**
-- `ManageEventFragment` (Organizer Tools screen)
-    - user taps **Run Lottery / Draw Winners**
-    - calls `ManageEventViewModel.runLottery(eventId, numWinners)`
-- `ManageEventViewModel`
-    - validates inputs + permissions (organizer/admin)
-    - calls `RegistrationRepository.runLottery(eventId, numWinners)`
-- `RegistrationRepository`
-    - fetches current waitlist entries for the event
-    - runs selection logic + updates statuses in Firestore
-    - returns results (winners + remaining waitlist) back to ViewModel
-- `ManageEventFragment`
-    - displays results + triggers notifications (via `NotificationRepository`, if needed)
-
+**Description:** Manages all waitlist and lottery actions. Joins registration data with user data for display.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Add an entrant to the waitlist of the event (`joinWaitlist()`). | `RegistrationRemoteDataSource` |
-| Remove an entrant from the waitlist of the event (`leaveWaitlist()`). | `RegistrationHistoryViewModel` |
-| Run the random selection algorithm to choose which waitlisted users recieve invites (`runLottery()`). | `AdminViewModel` |
-| Invite one new random waitlisted entrant when an invitation is declined (`drawReplacement()`). | `NotificationRepository` |
-| Update the status when a user accepts an invitation (`acceptInvitation()`). | `EventDetailViewModel` |
-| Update the status when a user declines an invitation (`declineInvitation()`).  | `EventDetailFragment` |
-| Remove an entrant that did not sign up for the event (`cancelEntrant()`). | |
-| Provide a list of all users currently waitlisted (`getWaitlist()`). | |
-| Retrive the registration history of a user (`getHistoryForUser()`).  | |
-
+| Add an entrant to the waitlist (`joinWaitlist()`). | `RegistrationRemoteDataSource` |
+| Remove an entrant from the waitlist (`leaveWaitlist()`). | `UserRemoteDataSource` |
+| Run the lottery selection algorithm to invite waitlisted users (`runLottery()`). | `FirebaseFirestore` |
+| Invite the next waitlisted user as a replacement (`drawReplacement()`). | |
+| Accept an invitation (`acceptInvitation()`). | |
+| Decline an invitation (`declineInvitation()`). | |
+| Cancel an entrant (`cancelEntrant()`). | |
+| Invite a specific entrant (`inviteEntrant()`). | |
+| Check if a user is on a waitlist (`isOnWaitlist()`). | |
+| Get a single user's waitlist entry (`getUserEntry()`). | |
+| Get all entries for an event (`getAllEntries()`). | |
+| Get waitlisted-only entries for an event (`getWaitlisted()`). | |
+| Get the registration history for a user (`getHistoryForUser()`). | |
+| Get the waitlist size for an event (`getWaitListSize()`). | |
+ 
 ### 34. RegistrationRemoteDataSource
 **Owner:** Kaylee
-
-**Description:** Handles fetching and updating of registration data from the Firestore database.
-
+**Description:** Performs CRUD operations on the registrations collection in Firestore. Supports both authenticated users and guests.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Fetch Registration data from remote database. | `RegistrationRepository` |
-| Update Registration data in remote database. | |
-| Create Registration records in remote database. | |
-| Provide Registration data to collaborating classes. | |
-
-### 35. WaitlistFragment
+| Check if a user is on a waitlist (`isUserOnWaitlistSync()`). | `FirebaseFirestore` |
+| Get a single user's waitlist entry (`getUserWaitlistEntry()`). | `WaitlistEntry` (Model) |
+| Get the size of an event's waitlist (`getWaitlistSizeSync()`). | |
+| Join a waitlist (`joinWaitlistSync()`). | |
+| Remove a waitlist entry (`removeWaitlistEntrySync()`). | |
+| Update a user's waitlist entry status (`updateUserEntryStatusSync()`). | |
+| Get all entries for an event (`getEntriesSync()`). | |
+| Get entries with a specific status (`getEntriesWithStatusSync()`). | |
+| Get registration history for an authenticated user (`getHistoryForUserSync()`). | |
+| Get registration history for a guest user by email (`getHistoryForGuestSync()`). | |
+ 
+### 35. WaitlistViewFragment
+**Owner:** Kaylee / Himesh
+**Description:** Fragment for organizers to view the full waitlist of a specific event. Launched with an event ID and title via fragment arguments.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display the event title and total entrant count. | `RegistrationRepository` |
+| Load all waitlist entries for the given event on view creation. | `WaitlistAdapter` |
+| Display the waitlist in a RecyclerView. | |
+| Show a Toast on failed waitlist load. | |
+ 
+### 36. WaitlistEntry
 **Owner:** Kaylee
-
-**Description:** Provides the user interface with functionality of joining/leaving a waitlist.
-
+**Description:** Entity class representing a single waitlist entry in the registrations Firestore collection.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Allows an event organizer to view a list of entrants who joined the waitlist. | `WaitlistViewModel` |
-| Allows and organizer to cancel a entrant who did not sign up. | `EventDetailFragment` |
-| Allows an organizer to view who is invited to sign up. | `ManageEventFragment` |
-
-### 36. WaitlistEntry (Model)
-**Owner:** Kaylee
-
-**Description:** Holds the data pertaining to the entries on the waitlist of an event.
-
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Store the entry of a single user on the waitlist of an event. | `WaitlistFragment` |
-| Store the random lottery number of an entrant that determines their result in the lottery. | `RegistrationRepository` |
-| Store the current status of a waitlist entrant. | |
-
+| Store Firestore fields: `userId`, `eventId`, `status`, `lotteryNumber`, `timestamp`. | None — plain data class |
+| Store transient display fields `userName` and `userEmail` (excluded from Firestore, populated at runtime). | |
+| Provide status constants: `STATUS_WAITLISTED`, `STATUS_INVITED`, `STATUS_ACCEPTED`, `STATUS_DECLINED`, `STATUS_CANCELLED`. | |
+| Implement `Comparable<WaitlistEntry>` to sort entries by lottery number ascending. | |
+| Provide compatibility getters `getUserID()` and `getEventID()` for older code. | |
+| Provide an empty constructor for Firestore deserialization. | |
+ 
 ### 37. Event
 **Owner:** Himesh
-
-**Description:** Plain data class representing an event document in Firestore. Holds event fields used across entrant, organizer, and admin flows.
-
-Responsibilities | Collaborators
--- | --
-Store event identity fields (eventId). | None — plain data class
-Store event details (title, description, posterUrl, location). |  
-Store registration window (registrationOpen, registrationClose). |  
-Store capacity + settings (capacity, geolocationRequired, waitlistLimit). |  
-Store organizer reference (organizerId) and timestamps (createdAt, updatedAt). |  
-Provide empty constructor for Firestore deserialization. |  
-Map to and from Firestore document format. |
-
-Ref: US 02.01.01, US 01.01.01–04
-
+**Description:** Plain data class representing an event document in Firestore.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Store event identity fields (`eventId`). | None — plain data class |
+| Store event details (`title`, `description`, `organizerId`). | |
+| Store registration window (`registrationStart`, `registrationEnd`). | |
+| Store capacity and settings (`waitlistCapacity`, `eventCapacity`, `waitlistCount`, `geoRequired`). | |
+| Store media URLs (`posterImageUrl`, `qrCodeUrl`). | |
+| Provide an empty constructor for Firestore deserialization. | |
+ 
+### 37b. Registration
+**Owner:** Kaylee
+**Description:** Plain data class representing a registration/waitlist entry for a user in an event, including its lottery status.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Store registration identity fields (`registrationId`, `eventId`, `userId`). | None — plain data class |
+| Store registration status (`waitlisted` / `invited` / `accepted` / `declined` / `cancelled`). | |
+| Store timestamps (`joinedAt`, `updatedAt`) and optional lottery metadata (`lotteryNumber`). | |
+| Provide an empty constructor for Firestore deserialization. | |
+| Map to and from Firestore document format. | |
+ 
 ### 38. RegisterActivity
-**Owner:** Dagman
-**Description:** Plain data class representing a registration/waitlist entry for a user in an event (and its lottery status)
+**Owner:** Dyna
+**Description:** Handles new user registration with Firebase Auth and saves profile to Firestore.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Validate name, email, and password inputs. | `FirebaseAuth` |
+| Create a new Firebase Auth account. | `UserRepository` |
+| Save the new user's profile to Firestore after Auth creation. | `LoginActivity` |
+| Navigate to MainActivity on successful registration. | `MainActivity` |
+ 
+--- 
+### N1. MainActivity
+**Owner:** Summayah
+**Description:** The single Activity that hosts all fragments via the Navigation component. Also handles event browsing, filtering, and bottom navigation.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Host all fragments via NavController and NavHostFragment. | `EventRepository` |
+| Display the event browse list in a RecyclerView on the home screen. | `UserRepository` |
+| Apply keyword and date filters to the event list. | `EventAdapter` |
+| Resolve the current user's key (UUID or guest email) for join-status checks. | `UserLocalDataSource` |
+| Detect user role from Firestore and show/hide organizer and admin tools. | `NavController` |
+| Manage bottom navigation bar visibility. | `BottomNavigationView` |
+| Route navigation between home, profile, QR scan, inbox, and organizer/admin screens. | |
+ 
+### N2. LoginActivity
+**Owner:** Dyna
+**Description:** Handles user login with Firebase Auth.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Authenticate user with email and password via Firebase Auth. | `FirebaseAuth` |
+| Restore the existing Firestore UUID after login to preserve user history. | `UserRepository` |
+| Sync display name between Firebase Auth and Firestore profile. | `UserLocalDataSource` |
+| Handle password reset email sending. | `RegisterActivity` |
+| Navigate to MainActivity on successful login with role. | `MainActivity` |
+| Navigate to RegisterActivity via sign-up link. | |
+ 
+### N3. GuestSignUpFragment
+**Owner:** Summayah
+**Description:** Allows a guest user to join an event waitlist by providing a name and email without creating an account.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Capture guest name and email inputs with validation. | `FirebaseFirestore` |
+| Check for duplicate guest registration before writing. | `EventDetailsFragment` |
+| Check waitlist capacity before writing. | `RegisterActivity` |
+| Write guest registration to registrations/ and event waitlist/ subcollection. | `NavController` |
+| Persist guest email to SharedPreferences for duplicate detection. | |
+| Pre-fill email from SharedPreferences if available. | |
+| Navigate to RegisterActivity via "Create account?" link. | |
+ 
+### N4. LotteryGuidelinesFragment
+**Owner:** Summayah
+**Description:** Displays the lottery selection guidelines for a specific event, loaded from Firestore with fallback defaults.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Accept an event ID as a fragment argument. | `FirebaseFirestore` |
+| Load event data from Firestore to populate guideline fields. | `Event` (Model) |
+| Display selection process, entrant count, draw date, and eligibility text. | `NavController` |
+| Fall back to default guideline text when no event data is available. | |
+| Navigate back via back button. | |
+ 
+### N5. MainInboxFragment
+**Owner:** Farhan / Summayah
+**Description:** Inbox screen that displays real-time notifications for the current user. Functionally equivalent to NotificationFragment.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display a RecyclerView list of notifications. | `NotificationRepository` |
+| Resolve the current user's UUID via UserLocalDataSource. | `NotificationAdapter` |
+| Listen for real-time notification updates. | `UserLocalDataSource` |
+ 
+### N6. OrganizerToolsFragment
+**Owner:** Himesh
+**Description:** Landing page for organizer and admin tools.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display "Create Event" and "My Events" buttons. | `MainActivity` |
+| Navigate to OrganizerCreateFragment on "Create Event". | |
+| Navigate to OrganizerManageFragment on "My Events". | |
+ 
+### N7. OrganizerLogsFragment
+**Owner:** Himesh
+**Description:** Stub fragment to show logs of waitlist activity, lottery draws, and notifications sent. To be implemented.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Stub — to be implemented. | |
+ 
+### N8. MainSavedFragment
+**Owner:** Summayah
+**Description:** Stub fragment for the saved events screen. To be implemented.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Stub — to be implemented. | |
+ 
+### N9. MainQrScanFragment
+**Owner:** Erika
+**Description:** Provides a live camera QR code scanner. Replaces the planned QRScanFragment.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display the camera viewfinder for scanning QR codes. | `MainActivity` |
+| Request camera permission at runtime. | `EventDetailsFragment` |
+| Decode scanned QR codes using ZXing DecoratedBarcodeView. | `ZXing` |
+| Extract the event ID from a successful scan result. | |
+| Navigate to EventDetailsFragment on a valid scan. | |
+| Pause and resume the scanner with the fragment lifecycle. | |
+ 
+### N10. QRCodeGenerator
+**Owner:** Erika
+**Description:** Utility class responsible for generating QR code bitmaps for events. Called by EventQrFragment to produce the scannable code that encodes an event ID.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Generate a square QR code bitmap from a content string and size (`generateQRCode()`). | `ZXing` (`QRCodeWriter`, `BitMatrix`) |
+| Apply high error correction (level H) and UTF-8 encoding hints. | |
+| Convert the ZXing BitMatrix output into an Android Bitmap. | |
+| Return null if content is empty or generation fails. | |
+ 
+### N15. AbacusApplication
+**Owner:** Dyna
+**Description:** Application class for initializing global components on app start.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Initialize Firebase Firestore with offline persistence enabled. | `FirebaseFirestore` |
+| Initialize the global UserRepository instance. | `UserRepository` |
+| Check and log current Firebase Auth state on startup. | `FirebaseAuth` |
+| Expose the global UserRepository to callers (`getUserRepository()`). | `UserLocalDataSource` |
+ 
 
-Responsibilities | Collaborators
--- | --
-Store registration identity fields (registrationId, eventId, userId). | None — plain data class
-Store registration status (waitlisted/selected/accepted/declined/cancelled). |  
-Store timestamps (joinedAt, updatedAt) and optional lottery metadata (lotteryNumber). |  
-Provide empty constructor for Firestore deserialization. |  
-Map to and from Firestore document format. |  
-
-Ref: US 01.01.01–02, US 01.05.01–04
+ 
