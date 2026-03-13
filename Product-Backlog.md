@@ -39,7 +39,7 @@ This page will contain all the user stories along with their story points and ri
 | Entrant | [US 01.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/29) | As an entrant, I want to be identified by my device, so that I don't have to use a username and password. | Medium | 5 | Yes |
 | Organizer | [US 02.01.01](https://github.com/CMPUT301W26abacus/Abacus/issues/30) | As an organizer I want to create a new event and generate a unique promotional QR code that links to the event description and event poster in the app. | Medium | 3 | Yes |
 | Organizer | [US 02.01.04](https://github.com/CMPUT301W26abacus/Abacus/issues/31) | As an organizer, I want to set a registration period. | Low | 2 | Yes |
-| Organizer | [US 02.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/32) | As an organizer I want to view the list of entrants who joined my event waiting list | High | 8 | Yes |
+| Organizer | [US 02.02.01](https://github.com/CMPUT301W26abacus/Abacus/issues/32) | As an organizer I want to view the list of entrants who joined my event waiting list | Low | 3 | Yes |
 | Organizer | [US 02.02.02](https://github.com/CMPUT301W26abacus/Abacus/issues/33) | As an organizer I want to see on a map where entrants joined my event waiting list from. | High | 5 | No |
 | Organizer | [US 02.02.03](https://github.com/CMPUT301W26abacus/Abacus/issues/34) | As an organizer I want to enable or disable the geolocation requirement for my event. | Low | 1 | Yes |
 | Organizer | [US 02.03.01](https://github.com/CMPUT301W26abacus/Abacus/issues/35) | As an organizer I want to OPTIONALLY limit the number of entrants who can join my waiting list. | Low | 2 | Yes |
