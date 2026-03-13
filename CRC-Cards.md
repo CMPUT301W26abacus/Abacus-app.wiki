@@ -524,7 +524,7 @@ Map to and from Firestore document format. |
 
 Ref: US 02.01.01, US 01.01.01–04
 
-### 38. Registration
+### 38. RegisterActivity
 **Owner:** Dagman
 **Description:** Plain data class representing a registration/waitlist entry for a user in an event (and its lottery status)
 
