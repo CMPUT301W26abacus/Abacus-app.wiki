@@ -73,17 +73,19 @@
 | Execute the manual cancellation of entrants who did not sign up (US 02.06.04). | `User` (Model) |
 | Format the final list of enrolled entrants and export it to a CSV file (US 02.06.05). | |
 
-### 7. ManageEventFragment
-**Owner:** Himesh
-
+### 7. OrganizerManageFragment
+**Owner:** Himesh  
 **Description:** UI Controller for the active event management screen.
-
+ 
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Display lists of waiting, chosen, cancelled, and enrolled entrants. | `ManageEventViewModel` |
-| Display a map UI plotting where entrants joined from. | |
-| Handle UI clicks for cancelling entrants. | |
-| Handle UI clicks to trigger the CSV export. | |
+| Display the organizer's event list on load. | `ManageEventViewModel` |
+| Allow organizer to select an event to view its waitlist. | `EventAdapter` |
+| Display the waitlist of a selected event. | `WaitlistAdapter` |
+| Trigger lottery draw via "Draw Lottery" button. | `UserLocalDataSource` |
+| Show lottery completion feedback via Toast. | `MainActivity` |
+| Navigate back to OrganizerToolsFragment. | |
+| Display loading and error states from the ViewModel. | |
 
 ### 8. EventListFragment
 **Owner:** Summayah
