@@ -447,6 +447,20 @@ Ref: US 01.07.01, US 01.02.01–04
 
 **Description:** Manages the registration and waitlist status of entrants for all events.
 
+**Organizer UI → runLottery() path (clear call chain)**
+- `ManageEventFragment` (Organizer Tools screen)
+    - user taps **Run Lottery / Draw Winners**
+    - calls `ManageEventViewModel.runLottery(eventId, numWinners)`
+- `ManageEventViewModel`
+    - validates inputs + permissions (organizer/admin)
+    - calls `RegistrationRepository.runLottery(eventId, numWinners)`
+- `RegistrationRepository`
+    - fetches current waitlist entries for the event
+    - runs selection logic + updates statuses in Firestore
+    - returns results (winners + remaining waitlist) back to ViewModel
+- `ManageEventFragment`
+    - displays results + triggers notifications (via `NotificationRepository`, if needed)
+
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | Add an entrant to the waitlist of the event (`joinWaitlist()`). | `RegistrationRemoteDataSource` |
@@ -492,3 +506,34 @@ Ref: US 01.07.01, US 01.02.01–04
 | Store the entry of a single user on the waitlist of an event. | `WaitlistFragment` |
 | Store the random lottery number of an entrant that determines their result in the lottery. | `RegistrationRepository` |
 | Store the current status of a waitlist entrant. | |
+
+### 37. Event
+**Owner:** Himesh
+
+**Description:** Plain data class representing an event document in Firestore. Holds event fields used across entrant, organizer, and admin flows.
+
+Responsibilities | Collaborators
+-- | --
+Store event identity fields (eventId). | None — plain data class
+Store event details (title, description, posterUrl, location). |  
+Store registration window (registrationOpen, registrationClose). |  
+Store capacity + settings (capacity, geolocationRequired, waitlistLimit). |  
+Store organizer reference (organizerId) and timestamps (createdAt, updatedAt). |  
+Provide empty constructor for Firestore deserialization. |  
+Map to and from Firestore document format. |
+
+Ref: US 02.01.01, US 01.01.01–04
+
+### 38. Registration
+**Owner:** Dagman
+**Description:** Plain data class representing a registration/waitlist entry for a user in an event (and its lottery status)
+
+Responsibilities | Collaborators
+-- | --
+Store registration identity fields (registrationId, eventId, userId). | None — plain data class
+Store registration status (waitlisted/selected/accepted/declined/cancelled). |  
+Store timestamps (joinedAt, updatedAt) and optional lottery metadata (lotteryNumber). |  
+Provide empty constructor for Firestore deserialization. |  
+Map to and from Firestore document format. |  
+
+Ref: US 01.01.01–02, US 01.05.01–04
