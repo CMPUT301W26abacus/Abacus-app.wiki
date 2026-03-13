@@ -110,14 +110,7 @@
 | Navigate to LotteryGuidelinesFragment and EventQrFragment. | `NavController` |
 | Navigate back to home screen or pop the back stack. | |
  
-### 11. EventDetailViewModel
-**Owner:** Summayah
-**Description:** Was planned but not implemented. Event detail logic is handled directly in EventDetailsFragment using FirebaseFirestore and RegistrationRepository inline.
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Not implemented as a standalone class. | |
- 
-### 12. Notification
+### 11. Notification
 **Owner:** Farhan
 **Description:** Plain data class representing a notification entity.
 | Responsibilities | Collaborators |
@@ -126,7 +119,7 @@
 | Store `timestamp` (set automatically on construction). | |
 | Provide an empty constructor for Firestore deserialization. | |
  
-### 13. NotificationRemoteDataSource
+### 12. NotificationRemoteDataSource
 **Owner:** Farhan
 **Description:** Handles Firestore reads and writes for the notifications collection.
 | Responsibilities | Collaborators |
@@ -135,7 +128,7 @@
 | Save multiple notifications efficiently using a WriteBatch (`saveNotificationsBatch()`). | `Notification` (Model) |
 | Listen for real-time notification updates for a specific user (`listenForNotifications()`). | `NotificationRepository` |
  
-### 14. NotificationRepository
+### 13. NotificationRepository
 **Owner:** Farhan
 **Description:** Coordinates notification sending logic for lottery outcomes.
 | Responsibilities | Collaborators |
@@ -144,14 +137,8 @@
 | Send "not selected" notifications to losing entrants (`notifyNotSelected()`). | `Notification` (Model) |
 | Forward real-time notification listener calls to the data source (`listenForNotifications()`). | |
  
-### 15. NotificationViewModel
-**Owner:** Farhan
-**Description:** Was planned but not implemented as a standalone class. Notification data is accessed directly via NotificationRepository in fragments.
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Not implemented as a standalone class. | |
- 
-### 16. NotificationFragment
+
+### 14. NotificationFragment
 **Owner:** Farhan
 **Description:** Displays a real-time list of notifications for the current user.
 | Responsibilities | Collaborators |
@@ -159,22 +146,8 @@
 | Display a RecyclerView list of notifications. | `NotificationRepository` |
 | Resolve the current user's UUID via UserLocalDataSource. | `NotificationAdapter` |
 | Listen for real-time notification updates. | `UserLocalDataSource` |
- 
-### 17. OrganizerNotifyFragment
-**Owner:** Farhan
-**Description:** Was planned but not implemented. Organizer notifications are sent automatically by ManageEventViewModel after the lottery draw.
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Not implemented as a standalone class. | |
- 
-### 18. AbacusMessagingService
-**Owner:** Farhan
-**Description:** Planned FCM service class. Not implemented in the codebase.
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Not implemented. | |
- 
-### 19. AdminLogsFragment
+  
+### 15. AdminLogsFragment
 **Owner:** Farhan / Erika
 **Description:** Admin-only screen with two tabs: Images and Profiles. Replaces the planned AAdminNotifyFragment.
 | Responsibilities | Collaborators |
@@ -186,7 +159,7 @@
 | Delegate delete actions to AdminViewModel on confirmation. | |
 | Show empty state when a tab has no content. | |
  
-### 20. MainQrScanFragment
+### 16. MainQrScanFragment
 **Owner:** Erika
 **Description:** Provides a live camera QR code scanner. Replaces the planned QRScanFragment.
 | Responsibilities | Collaborators |
@@ -198,7 +171,7 @@
 | Navigate to EventDetailsFragment on a valid scan. | |
 | Pause and resume the scanner with the fragment lifecycle. | |
  
-### 21. EventQrFragment
+### 18. EventQrFragment
 **Owner:** Erika
 **Description:** Displays the QR code for a specific event, accessible from EventDetailsFragment.
 | Responsibilities | Collaborators |
@@ -208,14 +181,14 @@
 | Display the event name, event ID, and QR code image. | |
 | Navigate back to the previous screen. | |
  
-### 22. AdminBrowseFragment
+### 19. AdminBrowseFragment
 **Owner:** Erika
 **Description:** Planned class replaced by AdminLogsFragment in the final implementation.
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | Replaced by AdminLogsFragment. | |
  
-### 23. AdminViewModel
+### 20. AdminViewModel
 **Owner:** Erika
 **Description:** ViewModel for admin moderation of images and profiles.
 | Responsibilities | Collaborators |
@@ -226,7 +199,7 @@
 | Delete a poster image URL from an event document (`deleteImage()`). | |
 | Expose images list, profiles list, and error state via LiveData. | |
  
-### 24. SplashActivity
+### 21. SplashActivity
 **Owner:** Dyna
 **Description:** Entry point of the app. Shows an animated logo, checks user state, and routes accordingly.
 | Responsibilities | Collaborators |
@@ -238,7 +211,7 @@
 | Show "Get Started" and "Browse as Guest" buttons for brand new devices. | |
 | Route "Get Started" to LoginActivity and "Browse as Guest" to MainActivity. | |
  
-### 25. UserRepository
+### 22. UserRepository
 **Owner:** Dyna
 **Description:** Single source of truth for all user identity and profile data. Coordinates between UserLocalDataSource and UserRemoteDataSource.
 | Responsibilities | Collaborators |
@@ -253,7 +226,7 @@
 | Delete the Firebase Auth account on profile deletion. | |
 | Clear local UUID and sign out of Firebase Auth (`clearLocalSession()`). | |
  
-### 26. UserLocalDataSource
+### 23. UserLocalDataSource
 **Owner:** Dyna
 **Description:** The only class that directly reads and writes the device UUID, using SharedPreferences.
 | Responsibilities | Collaborators |
@@ -263,7 +236,7 @@
 | Clear the stored UUID on logout (`clearDeviceId()`). | |
 | Return null if no UUID has been saved yet. | |
  
-### 27. UserRemoteDataSource
+### 24. UserRemoteDataSource
 **Owner:** Dyna
 **Description:** The only class that directly touches the Firestore users/ collection.
 | Responsibilities | Collaborators |
@@ -274,7 +247,7 @@
 | Soft-delete a user document by setting `isDeleted = true` and `deletedAt` (`deleteUserSync()`). | |
 | Hard-delete all registrations documents for a user (`deleteWaitlistEntriesForUser()`). | |
  
-### 28. ProfileViewModel
+### 25. ProfileViewModel
 **Owner:** Dyna
 **Description:** Holds all business logic and state for the profile screen. Sits between ProfileFragment and UserRepository.
 | Responsibilities | Collaborators |
@@ -288,7 +261,7 @@
 | Handle logout by clearing local session and resetting state. | |
 | Expose error messages, saving state, guest state, toast messages, and deletion trigger via LiveData. | |
  
-### 29. ProfileFragment
+### 26. ProfileFragment
 **Owner:** Dyna
 **Description:** The profile screen UI. Observes LiveData from ProfileViewModel. Contains no business logic or data access.
 | Responsibilities | Collaborators |
@@ -301,7 +274,7 @@
 | Clear all fields and show guest state after profile deletion. | |
 | Navigate back to home screen. | |
  
-### 30. RegistrationHistoryFragment
+### 27. RegistrationHistoryFragment
 **Owner:** Dyna
 **Description:** Displays a scrollable list of the current user's past event registrations. Supports both authenticated users and guests.
 | Responsibilities | Collaborators |
@@ -313,7 +286,7 @@
 | Navigate to EventDetailsFragment when a registration item is tapped. | |
 | Support guest users by querying by stored guest email. | |
  
-### 31. RegistrationHistoryViewModel
+### 28. RegistrationHistoryViewModel
 **Owner:** Dyna
 **Description:** Fetches and holds the current user's registration history. Maps raw status strings to human-readable labels.
 | Responsibilities | Collaborators |
@@ -323,7 +296,7 @@
 | Map status strings to display labels (waitlisted → "On Waitlist", invited/selected → "Selected!", accepted → "Enrolled", declined → "Declined", cancelled → "Cancelled"). | |
 | Hold the registration list and loading/error state in LiveData. | |
  
-### 32. User
+### 29. User
 **Owner:** Dyna
 **Description:** Plain data class representing a user document in Firestore.
 | Responsibilities | Collaborators |
@@ -336,7 +309,7 @@
 | Use `@PropertyName("isGuest")` to ensure correct Firestore field naming. | |
 | Provide an empty constructor for Firestore deserialization. | |
  
-### 33. RegistrationRepository
+### 30. RegistrationRepository
 **Owner:** Kaylee
 **Description:** Manages all waitlist and lottery actions. Joins registration data with user data for display.
 | Responsibilities | Collaborators |
@@ -356,7 +329,7 @@
 | Get the registration history for a user (`getHistoryForUser()`). | |
 | Get the waitlist size for an event (`getWaitListSize()`). | |
  
-### 34. RegistrationRemoteDataSource
+### 31. RegistrationRemoteDataSource
 **Owner:** Kaylee
 **Description:** Performs CRUD operations on the registrations collection in Firestore. Supports both authenticated users and guests.
 | Responsibilities | Collaborators |
@@ -372,7 +345,7 @@
 | Get registration history for an authenticated user (`getHistoryForUserSync()`). | |
 | Get registration history for a guest user by email (`getHistoryForGuestSync()`). | |
  
-### 35. WaitlistViewFragment
+### 32. WaitlistViewFragment
 **Owner:** Kaylee / Himesh
 **Description:** Fragment for organizers to view the full waitlist of a specific event. Launched with an event ID and title via fragment arguments.
 | Responsibilities | Collaborators |
@@ -382,7 +355,7 @@
 | Display the waitlist in a RecyclerView. | |
 | Show a Toast on failed waitlist load. | |
  
-### 36. WaitlistEntry
+### 33. WaitlistEntry
 **Owner:** Kaylee
 **Description:** Entity class representing a single waitlist entry in the registrations Firestore collection.
 | Responsibilities | Collaborators |
@@ -394,7 +367,7 @@
 | Provide compatibility getters `getUserID()` and `getEventID()` for older code. | |
 | Provide an empty constructor for Firestore deserialization. | |
  
-### 37. Event
+### 34. Event
 **Owner:** Himesh
 **Description:** Plain data class representing an event document in Firestore.
 | Responsibilities | Collaborators |
@@ -406,7 +379,7 @@
 | Store media URLs (`posterImageUrl`, `qrCodeUrl`). | |
 | Provide an empty constructor for Firestore deserialization. | |
  
-### 37b. Registration
+### 35. Registration
 **Owner:** Kaylee
 **Description:** Plain data class representing a registration/waitlist entry for a user in an event, including its lottery status.
 | Responsibilities | Collaborators |
@@ -417,7 +390,7 @@
 | Provide an empty constructor for Firestore deserialization. | |
 | Map to and from Firestore document format. | |
  
-### 38. RegisterActivity
+### 36. RegisterActivity
 **Owner:** Dyna
 **Description:** Handles new user registration with Firebase Auth and saves profile to Firestore.
 | Responsibilities | Collaborators |
@@ -428,7 +401,7 @@
 | Navigate to MainActivity on successful registration. | `MainActivity` |
  
 --- 
-### N1. MainActivity
+### 37. MainActivity
 **Owner:** Summayah
 **Description:** The single Activity that hosts all fragments via the Navigation component. Also handles event browsing, filtering, and bottom navigation.
 | Responsibilities | Collaborators |
@@ -441,7 +414,7 @@
 | Manage bottom navigation bar visibility. | `BottomNavigationView` |
 | Route navigation between home, profile, QR scan, inbox, and organizer/admin screens. | |
  
-### N2. LoginActivity
+### 38. LoginActivity
 **Owner:** Dyna
 **Description:** Handles user login with Firebase Auth.
 | Responsibilities | Collaborators |
@@ -453,7 +426,7 @@
 | Navigate to MainActivity on successful login with role. | `MainActivity` |
 | Navigate to RegisterActivity via sign-up link. | |
  
-### N3. GuestSignUpFragment
+### 39. GuestSignUpFragment
 **Owner:** Summayah
 **Description:** Allows a guest user to join an event waitlist by providing a name and email without creating an account.
 | Responsibilities | Collaborators |
@@ -466,7 +439,7 @@
 | Pre-fill email from SharedPreferences if available. | |
 | Navigate to RegisterActivity via "Create account?" link. | |
  
-### N4. LotteryGuidelinesFragment
+### 40. LotteryGuidelinesFragment
 **Owner:** Summayah
 **Description:** Displays the lottery selection guidelines for a specific event, loaded from Firestore with fallback defaults.
 | Responsibilities | Collaborators |
@@ -477,7 +450,7 @@
 | Fall back to default guideline text when no event data is available. | |
 | Navigate back via back button. | |
  
-### N5. MainInboxFragment
+### 41. MainInboxFragment
 **Owner:** Farhan / Summayah
 **Description:** Inbox screen that displays real-time notifications for the current user. Functionally equivalent to NotificationFragment.
 | Responsibilities | Collaborators |
@@ -486,7 +459,7 @@
 | Resolve the current user's UUID via UserLocalDataSource. | `NotificationAdapter` |
 | Listen for real-time notification updates. | `UserLocalDataSource` |
  
-### N6. OrganizerToolsFragment
+### 42. OrganizerToolsFragment
 **Owner:** Himesh
 **Description:** Landing page for organizer and admin tools.
 | Responsibilities | Collaborators |
@@ -495,21 +468,21 @@
 | Navigate to OrganizerCreateFragment on "Create Event". | |
 | Navigate to OrganizerManageFragment on "My Events". | |
  
-### N7. OrganizerLogsFragment
+### 43. OrganizerLogsFragment
 **Owner:** Himesh
 **Description:** Stub fragment to show logs of waitlist activity, lottery draws, and notifications sent. To be implemented.
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | Stub — to be implemented. | |
  
-### N8. MainSavedFragment
+### 44. MainSavedFragment
 **Owner:** Summayah
 **Description:** Stub fragment for the saved events screen. To be implemented.
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | Stub — to be implemented. | |
  
-### N9. MainQrScanFragment
+### 45. MainQrScanFragment
 **Owner:** Erika
 **Description:** Provides a live camera QR code scanner. Replaces the planned QRScanFragment.
 | Responsibilities | Collaborators |
@@ -521,7 +494,7 @@
 | Navigate to EventDetailsFragment on a valid scan. | |
 | Pause and resume the scanner with the fragment lifecycle. | |
  
-### N10. QRCodeGenerator
+### 46. QRCodeGenerator
 **Owner:** Erika
 **Description:** Utility class responsible for generating QR code bitmaps for events. Called by EventQrFragment to produce the scannable code that encodes an event ID.
 | Responsibilities | Collaborators |
@@ -531,7 +504,7 @@
 | Convert the ZXing BitMatrix output into an Android Bitmap. | |
 | Return null if content is empty or generation fails. | |
  
-### N15. AbacusApplication
+### 47. AbacusApplication
 **Owner:** Dyna
 **Description:** Application class for initializing global components on app start.
 | Responsibilities | Collaborators |
