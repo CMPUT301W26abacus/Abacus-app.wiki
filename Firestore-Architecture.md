@@ -42,7 +42,7 @@ The following is our current organization of data in our Firestore database, inc
 				- eventID:
 				- ...
 			> ...
-		> comments (subcollection)
+		> comment (subcollection)
 			> comnment1 (doc)
 				- userID:
 				- timestamp:
