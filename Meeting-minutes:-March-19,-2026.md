@@ -1,9 +1,7 @@
 ## Meeting Minutes 1 - February 11, 2026
 
 
-Source Notes: [Meeting Document](https://docs.google.com/document/d/1WGjsZe2KguVAGqHlJ7faNe5xyxT59uwjAwOSfvqiPp4/edit?usp=sharing_)
-
-Reference Note: [Additional Reference](https://docs.google.com/document/d/1fxzcmrgaY28_E733KrseqE0KynJoLxZa/edit_)
+Source Notes: [Meeting Document](https://docs.google.com/document/d/1YgNL0SiCdP9MjDZNJdMNwSYjUkaVhlwLWolwrzcS4qw/edit?usp=drivesdk)
 
 ### Agenda
 Missing Details / Bugs
