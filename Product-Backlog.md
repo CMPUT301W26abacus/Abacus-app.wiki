@@ -64,11 +64,11 @@ This page will contain all the user stories along with their story points and ri
 | Admin | [US 03.06.01](https://github.com/CMPUT301W26abacus/Abacus/issues/54) | As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary. | medium | 5 | No |
 | Admin | [US 03.07.01](https://github.com/CMPUT301W26abacus/Abacus/issues/57) | As an administrator I want to remove organizers that violate app policy. | low | 1 | No |
 | Admin | [US 03.08.01](https://github.com/CMPUT301W26abacus/Abacus/issues/55) | As an administrator, I want to review logs of all notifications sent to entrants by organizers. | High | 8 | No |
-| Entrant | [US 01.05.06](https://github.com/CMPUT301W26abacus/Abacus-app/issues/78) | As an entrant, I want to receive a notification that I've been invited to join the waiting list for a private event. | NA | NA | No |
-| Entrant | [US 01.05.07](https://github.com/CMPUT301W26abacus/Abacus-app/issues/79) | As an entrant, I want to accept or decline an invitation to join the waiting list for a private event. | NA | NA | No |
-| Entrant | [US 01.08.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/80) | As an entrant, I want to post a comment on an event. | NA | NA | No |
-| Entrant | [US 01.08.02](https://github.com/CMPUT301W26abacus/Abacus-app/issues/81) | As an entrant, I want to view comments on an event. | NA | NA | No |
-| Entrant | [US 01.09.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/82) | As an entrant, I want to receive a notification if I have been invited to be a co-organizer for an event. | NA | NA | No |
+| Entrant | [US 01.05.06](https://github.com/CMPUT301W26abacus/Abacus-app/issues/77) | As an entrant, I want to receive a notification that I've been invited to join the waiting list for a private event. | NA | NA | No |
+| Entrant | [US 01.05.07](https://github.com/CMPUT301W26abacus/Abacus-app/issues/78) | As an entrant, I want to accept or decline an invitation to join the waiting list for a private event. | NA | NA | No |
+| Entrant | [US 01.08.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/79) | As an entrant, I want to post a comment on an event. | NA | NA | No |
+| Entrant | [US 01.08.02](https://github.com/CMPUT301W26abacus/Abacus-app/issues/80) | As an entrant, I want to view comments on an event. | NA | NA | No |
+| Entrant | [US 01.09.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/81) | As an entrant, I want to receive a notification if I have been invited to be a co-organizer for an event. | NA | NA | No |
 | Organizer | [US 02.01.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/83) | As an organizer I want to create a new public event and generate a unique promotional QR code that links to the event description and event poster in the app. | NA | NA | No |
 | Organizer | [US 02.01.02](https://github.com/CMPUT301W26abacus/Abacus-app/issues/84) | As an organizer, I want to create a private event that is not visible on the event listing and does not generate a promotional QR code. | NA | NA | No |
 | Organizer | [US 02.01.03](https://github.com/CMPUT301W26abacus/Abacus-app/issues/85) | As an organizer, I want to invite specific entrants to a private event's waiting list by searching via name, phone number and/or email. | NA | NA | No |
@@ -76,5 +76,5 @@ This page will contain all the user stories along with their story points and ri
 | Organizer | [US 02.08.02](https://github.com/CMPUT301W26abacus/Abacus-app/issues/87) | As an organizer, I want to comment on my events. | NA | NA | No |
 | Organizer | [US 02.09.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/88) | As an organizer, I want to assign an entrant as a co-organizer for my event, which prevents them from joining the entrant pool for that event. | NA | NA | No |
 | Admin | [US 03.09.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/89) | As an administrator, I should also be able to be an organizer and/or an entrant with my admin profile. | NA | NA | No |
-| Admin | [US 03.10.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/89) | As an administrator, I want to remove event comments that violate app policy. | NA | NA | No |
+| Admin | [US 03.10.01](https://github.com/CMPUT301W26abacus/Abacus-app/issues/90) | As an administrator, I want to remove event comments that violate app policy. | NA | NA | No |
 
