@@ -549,5 +549,5 @@
 | :--- | :--- |
 | Refresh comment section after changes to data. | `CommentsFragment` |
 | Calculate difference in current time and each comment timestamp and display correctly. | `Comment` |
-| Correctly display usernames, content of comment, and delete button (if applicable). | `` |
+| Correctly display usernames, content of comment, and delete button (if applicable). | |
  
