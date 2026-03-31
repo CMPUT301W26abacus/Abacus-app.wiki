@@ -360,8 +360,8 @@
 **Description:** Entity class representing a single waitlist entry in the registrations Firestore collection.
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| Store Firestore fields: `userId`, `eventId`, `status`, `lotteryNumber`, `timestamp`. | None — plain data class |
-| Store transient display fields `userName` and `userEmail` (excluded from Firestore, populated at runtime). | |
+| Store Firestore fields: `userId`, `eventId`, `status`, `lotteryNumber`, `timestamp`. | `RegistrationRepository` |
+| Store transient display fields `userName` and `userEmail` (excluded from Firestore, populated at runtime). | `RegistrationRepository` |
 | Provide status constants: `STATUS_WAITLISTED`, `STATUS_INVITED`, `STATUS_ACCEPTED`, `STATUS_DECLINED`, `STATUS_CANCELLED`. | |
 | Implement `Comparable<WaitlistEntry>` to sort entries by lottery number ascending. | |
 | Provide compatibility getters `getUserID()` and `getEventID()` for older code. | |
@@ -378,17 +378,6 @@
 | Store capacity and settings (`waitlistCapacity`, `eventCapacity`, `waitlistCount`, `geoRequired`). | |
 | Store media URLs (`posterImageUrl`, `qrCodeUrl`). | |
 | Provide an empty constructor for Firestore deserialization. | |
- 
-### 35. Registration
-**Owner:** Kaylee
-**Description:** Plain data class representing a registration/waitlist entry for a user in an event, including its lottery status.
-| Responsibilities | Collaborators |
-| :--- | :--- |
-| Store registration identity fields (`registrationId`, `eventId`, `userId`). | None — plain data class |
-| Store registration status (`waitlisted` / `invited` / `accepted` / `declined` / `cancelled`). | |
-| Store timestamps (`joinedAt`, `updatedAt`) and optional lottery metadata (`lotteryNumber`). | |
-| Provide an empty constructor for Firestore deserialization. | |
-| Map to and from Firestore document format. | |
  
 ### 36. RegisterActivity
 **Owner:** Dyna
@@ -513,6 +502,52 @@
 | Initialize the global UserRepository instance. | `UserRepository` |
 | Check and log current Firebase Auth state on startup. | `FirebaseAuth` |
 | Expose the global UserRepository to callers (`getUserRepository()`). | `UserLocalDataSource` |
- 
 
+### 48. Comment
+**Owner:** Kaylee
+**Description:** Entity class that holds all the data related to a signle comment.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Store data of a single comment. | `CommentRepository` |
+| Provide access to data through getters. | `CommentRemoteDataSource` |
+| Implement `Comparable<Comment>` for sorting comments by timestamp. | | `CommentAdapter` |
+
+### 49. CommentRepository
+**Owner:** Kaylee
+**Description:** Provides an methods for accessing all data related to comments for all events.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Move calls to Firestore off the UI thread, making them asynchronous. | `CommentRemoteDataSource` |
+| Provide methods for adding comments, removing comments, and loading comments. | `CommentsFragment` |
+| Act as bridge between UI and `CommentRemoteDataSource`. | `CommentAdapter` |
+
+### 50. CommentRemoteDataSource
+**Owner:** Kaylee
+**Description:** Performs all data reads and writes to the Firestore "comments" collection of any event.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Add comments to Firestore. | `CommentRepository` |
+| Delete comments from Firestore. | `Comment` |
+| Fetch comment section for a specific event from firestore. | |
+| Throw exceptions back to CommentRepository to be handled. | |
+
+### 51. CommentsFragment
+**Owner:** Kaylee
+**Description:** Provides the UI for users to view, write, (and delete) comments.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Display all comments related to a specific event. | `CommentRepository` |
+| Allow users to scroll to see all comments. | `CommentAdapter` |
+| Allow users to write and post comments. | `Comment` |
+| Validate that comments are not empty before posting. | |
+| Determine if the current user has permission to delete comments on the current event. | | |
+
+### 52. CommentAdapter
+**Owner:** Kaylee
+**Description:** Binds comment data to view to be displayed in Recyclerview as a scrollable comment section.
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| Refresh comment section after changes to data. | `CommentsFragment` |
+| Calculate difference in current time and each comment timestamp and display correctly. | `Comment` |
+| Correctly display usernames, content of comment, and delete button (if applicable). | `` |
  
