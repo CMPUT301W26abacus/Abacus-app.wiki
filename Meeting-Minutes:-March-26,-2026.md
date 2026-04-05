@@ -6,7 +6,7 @@
 - [x] Kaylee
 - [x] Himesh
 - [x] Farhan
-- Split new and remaining user stories amongst members, listed below (and also included on user storyboard)
+#  Split new and remaining user stories amongst members, listed below (and also included on user storyboard)
 * Farhan: US 01.05.06 As an entrant, I want to receive a notification that I’ve been invited to join the waiting list for a private event.
 
 * Farhan: US 01.05.07 As an entrant, I want to accept or decline an invitation to join the waiting list for a private event.
