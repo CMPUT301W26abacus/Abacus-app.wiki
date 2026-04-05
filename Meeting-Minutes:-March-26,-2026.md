@@ -2,7 +2,7 @@
 
 - [x] Dyna
 - [x] Summayah
-- [x] Erika
+- [ ] Erika
 - [x] Kaylee
 - [x] Himesh
 - [x] Farhan
