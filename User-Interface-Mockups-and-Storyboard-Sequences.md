@@ -9,4 +9,5 @@
 
 ![Organizer_storyboard](https://github.com/user-attachments/assets/510af9db-7559-4714-ad85-ea5cbad3ddeb)
 
-![Admin_storyboard](https://github.com/user-attachments/assets/26f03412-b0c6-4465-af04-e36b3011978b)
+![Admin_storyboard](https://github.com/user-attachments/assets/71b71bd4-8da0-42e8-a1e5-d812838edf84)
+
