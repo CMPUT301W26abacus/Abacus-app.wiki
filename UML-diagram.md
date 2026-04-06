@@ -2,3 +2,4 @@
 
 
 ### FINAL UML DIAGRAM
+![FullDiagram](https://github.com/user-attachments/assets/0b715836-20ef-4124-955c-8659bf8e4d23)
