@@ -7,6 +7,6 @@
 
 <img width="981" height="1331" alt="entrant_storyboard 1" src="https://github.com/user-attachments/assets/fa78fb32-29f8-40b3-8433-a7681fd37ca3" />
 
-<img width="1560" height="2031" alt="organizer_storyboard (2)" src="https://github.com/user-attachments/assets/9202d4fa-9c57-4078-baea-b6e08265fcac" />
+![Organizer_storyboard](https://github.com/user-attachments/assets/510af9db-7559-4714-ad85-ea5cbad3ddeb)
 
-<img width="910" height="822" alt="admin_storyboard 1 (1)" src="https://github.com/user-attachments/assets/a53aa755-44d9-4ff6-be37-435ae0e77d46" />
+![Admin_storyboard](https://github.com/user-attachments/assets/26f03412-b0c6-4465-af04-e36b3011978b)
